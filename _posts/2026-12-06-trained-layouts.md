@@ -1,25 +1,16 @@
 ---
 layout: post
 title: "Training steadied the answers, but decisions still flipped"
-date: 2026-11-29
-tags: [deep-learning, experiment]
+date: 2026-12-06 14:30:00 +0530
+tags: [deep-learning, mlops, experiment]
 series: can-ai-know-when-its-wrong
-permalink: /review/trained-layouts/
 description: "AI models trained on 20,000 customers read the same numbers in five new layouts. Training steadied each customer's number. It didn't stop a new layout from flipping lending decisions."
+image: /public/images/trained-layouts/social-card.png
+image_alt: "Training steadied the answers, but decisions still flipped. Averaged over five layouts, four AI models answering cold and after training on 20,000 customers: each customer's answer moved Kev-4B 8.9 points cold and 2.1 trained, Kev-0.8B 4.3 and 2.7, Qwen3.5-4B 6.4 and 1.7, Laya 16.2 and 10.0; lending decisions flipped per 100 customers, Kev-4B 23 and 5, Kev-0.8B 6 and 5, Qwen3.5-4B 10 and 5, Laya 39 and 34."
 toc: true
-# Review copy: not listed on the home page or in the feed, hidden from search engines and the
-# sitemap, with Hypothesis for comments. To launch, move it to _posts/ and drop these four.
-noindex: true
-sitemap: false
-hypothesis: true
-comments: false
+icon: /public/drawings/20261013-171622.jpg
+icon_caption: "Inktober #12, Toss: fried rice tossed high from a wok. Practice keeps most of it in the pan; a few grains still fly out."
 ---
-
-> **Draft for review, version 1 (29 November), not yet published.** Thank you for reading. This is a short follow-up to [Why AI can write code but struggle to read a table](/2026/11/27/reading-tables/), the fifth post in the series. That post asked AI models answering cold; this one asks the versions I trained on 20,000 customers in [I gave AI the same data as a bank's model](/2026/11/25/fair-fight/), and checks the models built for tables too.
->
-> **To comment, no account needed:** reply to my message and quote the sentence you mean. If you already use [Hypothesis](https://web.hypothes.is/), you can also select text and click **Annotate**.
->
-> I'd most like to know: does the title say what the post found? Does the section on the customers near the cut-off explain why decisions flipped while the averages barely moved? Is it clear why the table models and the AI models aren't one test? Would you act on the bank advice? And where did you get lost or bored?
 
 *In the last post, AI models answering cold changed their answers when the same numbers came in a different layout. So I asked the versions I'd trained on 20,000 customers. Training steadied each customer's number. It didn't stop a new layout from flipping lending decisions.*
 
