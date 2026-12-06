@@ -10,6 +10,9 @@ image_alt: "Why AI can write code but struggle to read a table. Each AI model's 
 toc: true
 icon: /public/drawings/20261011-135317.jpg
 icon_caption: "Inktober #10, Mystical: the same stars, joined up into different pictures. Lay out the same numbers differently, and a model sees a different customer."
+updates:
+  - date: 2026-12-06 14:30:00 +0530
+    note: "This post tested the models answering cold only. A follow-up tests the versions trained on 20,000 customers, and the models built for tables: <a href=\"/2026/12/06/trained-layouts/\">Training steadied the answers, but decisions still flipped</a>."
 ---
 
 *Six AI models read the same 2,000 credit-card customers as a table, as sentences, as CSV and as JSON. Not one number changed. The frontier chatbot's answers barely moved. The small ones moved more than shrinking ever moved them, and one went from its best ranking to worse than a coin flip.*
