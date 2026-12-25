@@ -3,16 +3,16 @@
 
   {% include head.html %}
 
-  <body>
+  <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="container">
 
       <nav class="site-nav" aria-label="Site">
         <a class="site-title" href="{{ site.baseurl }}/">{{ site.title }}</a>
         <div class="nav-links">
+          <a href="{{ site.baseurl }}/#work">Work</a>
           <a href="{{ site.baseurl }}/archive/">Archive</a>
           <a href="{{ site.baseurl }}/about">About</a>
-          <a href="{{ site.baseurl }}/atom.xml">Feed</a>
           <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -26,7 +26,9 @@
 
       <footer class="site-footer">
         &copy; {{ site.time | date: '%Y' }} {{ site.author.name }}
-        &middot; <a href="{{ site.author.url }}">@nishzsche</a>
+        &middot; <a href="{{ site.author.linkedin }}">LinkedIn</a>
+        &middot; <a href="https://github.com/nishzsche">GitHub</a>
+        &middot; <a href="{{ site.author.url }}">X</a>
         &middot; <a href="{{ site.baseurl }}/atom.xml">Feed</a>
       </footer>
 
@@ -163,6 +165,9 @@
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
     {% endif %}
-
+    {% if page.body_class == "home" %}
+    <script src="{{ '/public/js/dots.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script src="{{ '/public/js/reveal.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    {% endif %}
   </body>
 </html>

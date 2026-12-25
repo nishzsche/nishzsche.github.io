@@ -2,7 +2,7 @@
  * Learning Curve - main.css
  * Sidebar-free, centred column.
  * Palette: warm paper, ink, and one ice-cream-truck purple (from the park sketch on About) kept for links, the active
- * contents item and focus rings, never for fills. The frame stays quiet so the drawings can speak.
+ * contents item and focus rings. The one fill is the experiments band on the home page.
  */
 
 
@@ -31,6 +31,16 @@
   --fs-small:     0.85rem;   /* meta, nav, captions, tables, contents box, footer */
   --fs-xsmall:    0.75rem;   /* the side contents list */
 
+  /* The experiments band and the main button on the home page */
+  --band:         #5b2c68;
+  --band-hover:   #6c3579;
+  --band-text:    #fdf8fd;   /* 10:1 on the band */
+  --band-muted:   #e3d0e7;   /* 7:1 on the band */
+
+  --font-body:    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                  "Helvetica Neue", Arial, sans-serif;
+  --font-head:    "Familjen Grotesk", var(--font-body);
+
   color-scheme: light;
 }
 
@@ -55,8 +65,19 @@
     --veil:         rgba(23, 22, 20, 0.80);
     --card:         #ebe5d8;   /* still paper in the dark: drawings never go on black */
     --card-shadow:  0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 22px -10px rgba(0, 0, 0, 0.8);
+    --band:         #3b1f44;
+    --band-hover:   #4d2a58;
     color-scheme: dark;
   }
+}
+
+
+/* Headings: Familjen Grotesk (OFL, licence beside it), served from here rather than Google */
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("../fonts/familjen-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
 }
 
 
@@ -67,8 +88,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-               "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 1.75;
   color: var(--text);
@@ -136,10 +156,12 @@ body { margin: 0; padding: 0; }
 }
 
 .site-title {
-  font-size: 1rem;
+  font-family: var(--font-head);
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--text);
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .nav-links {
@@ -156,7 +178,12 @@ body { margin: 0; padding: 0; }
 
 /* Title, three links and the toggle need 322px; a 360px phone has 312 inside the gutters */
 @media (max-width: 400px) {
-  .nav-links a { margin-left: 0.9rem; }
+  .site-title { font-size: 1rem; }
+  .nav-links a { margin-left: 0.8rem; }
+}
+
+@media (max-width: 340px) {
+  .nav-links a { margin-left: 0.35rem; }
 }
 
 .site-title:hover,
@@ -195,6 +222,7 @@ body { margin: 0; padding: 0; }
 
 h1, h2, h3, h4, h5, h6 {
   margin: 2.25rem 0 0.6rem;
+  font-family: var(--font-head);
   font-weight: 700;
   line-height: 1.25;
   color: var(--text);
@@ -219,8 +247,7 @@ a:hover { color: var(--accent-dark); text-decoration: underline; }
 /* Links in running text are underlined, so they don't rely on colour alone (WCAG 1.4.1) */
 .post-content a,
 .page a,
-.site-intro a,
-.start-here a,
+.sketches a,
 .post-meta a,
 .series-box-title a,
 .series-box-methods a,
@@ -235,8 +262,7 @@ a:hover { color: var(--accent-dark); text-decoration: underline; }
 
 .post-content a:hover,
 .page a:hover,
-.site-intro a:hover,
-.start-here a:hover,
+.sketches a:hover,
 .post-meta a:hover,
 .series-box-title a:hover,
 .series-box-methods a:hover,
@@ -503,49 +529,256 @@ td small { white-space: nowrap; }
 
 
 /* -------------------------
-   Home tagline
+   Home: the portfolio page (index.html)
    ------------------------- */
 
-/* Homepage intro: the tagline (the page's h1) and who writes this */
-.home-intro {
-  margin: -1.75rem 0 2.5rem;   /* pulls up close under the nav rule */
+.home { overflow-x: clip; }   /* the purple band is as wide as the window */
+.home .container { max-width: 1160px; }
+.home .site-nav { margin-bottom: 0; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: 2rem 2.5rem;
+  position: relative;
+  padding: 1.25rem 0 0;   /* the drawing stands on the purple band */
 }
 
-.site-tagline {
+.hero-name { margin: 0 0 0.75rem; font-weight: 600; color: var(--accent); }
+
+.hero h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.15rem, 1rem + 3.2vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.hero-intro { max-width: 33rem; margin: 0 0 1.75rem; line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
+
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin: 0; }
+.hero-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+.hero-links .button {
+  padding: 0 1.25rem;
+  border-radius: 4px;
+  background: var(--band);
+  color: var(--band-text);
+}
+
+.hero-links .button:hover { background: var(--band-hover); text-decoration: none; }
+
+/* The sketch in dots (public/js/dots.js). Without the script there is nothing to show. */
+.dots { visibility: hidden; align-self: end; margin: 0; }
+.dots.ready { visibility: visible; }
+@media (scripting: none) { .dots { display: none; } }
+.dots canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: pan-y; cursor: pointer; }
+
+.dots figcaption {
+  position: absolute;   /* on the band, under the drawing */
+  top: 100%;
+  right: 0;
+  z-index: 1;
+  margin-top: 1rem;
   font-size: var(--fs-small);
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.75;
-  color: var(--text-muted);
-  margin: 0 0 0.75rem;
-  letter-spacing: 0.01em;
+  line-height: 1.5;
+  color: var(--band-muted);
 }
 
-/* What the blog is, in one line, then who writes it */
-.site-hook {
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-  margin: 0 0 0.75rem;
+/* The experiments, on ice-cream-truck purple from edge to edge */
+.band {
+  margin: 0 calc(50% - 50vw);
+  padding: 4.5rem 0 5rem;
+  background: var(--band);
+  color: var(--band-text);
 }
 
-.site-intro {
-  font-size: 1rem;
-  line-height: 1.6;
+.band-inner { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
+.band h2, .band h3, .band a { color: inherit; }
+.band :focus-visible { outline-color: var(--band-text); }
+
+.home h2 { margin: 0 0 0.75rem; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.12; }
+
+.section-head p { max-width: 36rem; margin: 0 0 0.5rem; line-height: 1.55; color: var(--band-muted); }
+.section-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.band .section-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--band-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+
+/* The experiments' drawings in one purple ink (the filter is in index.html). The ice-cream truck
+   keeps its colours, since the palette comes from it; so do the drawings in posts and on About. */
+.filters { position: absolute; }
+.art img { filter: url(#purple-ink); }
+.art .art-real { filter: none; }
+
+@media screen {
+  :root[data-theme="dark"] .art img { filter: url(#purple-ink) brightness(0.92); }  /* less glare */
+  :root[data-theme="dark"] .art .art-real { filter: brightness(0.92); }
+  :root[data-theme="dark"] .sketches-photo img { filter: brightness(0.92); }
+}
+
+.experiments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 2.25rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experiments li { position: relative; margin: 0; }
+
+.art {
+  --edge: 7px;
+  display: block;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin: 0 0 1.1rem;
+  padding: var(--edge);
+  background: var(--card);
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.55);
+  transform: rotate(-1deg);
+}
+
+.experiments li:nth-child(even) .art { transform: rotate(0.9deg); }
+.experiments li:hover .art { transform: none; }
+
+.art img { display: block; width: 100%; height: 100%; margin: 0; border-radius: 0; object-fit: cover; }
+
+/* The round window onto the real colours. reveal.js sets --x and --y, from the frame's corner */
+@property --lens { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.art { --lens: 0px; transition: transform 0.2s ease, --lens 0.25s ease; }
+.art.open { --lens: 64px; }
+
+.art .art-real {
+  position: absolute;
+  top: var(--edge);
+  left: var(--edge);
+  width: calc(100% - 2 * var(--edge));
+  height: calc(100% - 2 * var(--edge));
+  clip-path: circle(var(--lens) at calc(var(--x) - var(--edge)) calc(var(--y) - var(--edge)));
+}
+
+.art.open::after {
+  content: '';
+  position: absolute;
+  inset: var(--edge);
+  z-index: 1;
+  background: radial-gradient(circle at calc(var(--x) - var(--edge)) calc(var(--y) - var(--edge)),
+    transparent calc(var(--lens) - 2px), var(--card) calc(var(--lens) - 1.5px) var(--lens), transparent calc(var(--lens) + 0.5px));
+}
+.experiments h3 { margin: 0 0 0.4rem; font-size: 1.2rem; line-height: 1.25; text-wrap: balance; }
+.experiments h3 a::after { content: ''; position: absolute; inset: 0; }   /* the whole card is the link */
+.experiments p { margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--band-muted); }
+
+/* The newest is the lead, with the next two stacked beside it */
+@media (min-width: 861px) {
+  .experiments li:first-child { display: flex; flex-direction: column; grid-area: 1 / 1 / 3 / 3; }
+  .experiments li:first-child .art { flex: 1; aspect-ratio: auto; }
+  .experiments li:first-child .art.open { --lens: 110px; }
+  .experiments li:first-child h3 { max-width: 32rem; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.12; }
+  .experiments li:first-child p { max-width: 36rem; font-size: 1rem; }
+}
+
+.home-section { padding: 5.5rem 0 0; }
+
+/* Open questions (_data/next.yml) */
+.next-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 0 2.25rem; }
+.next-section h2 { max-width: 14rem; }
+.next { margin: 0; padding: 0; list-style: none; }
+
+.next li { margin: 0; padding: 0 0 1.75rem; }
+.next li + li { padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.next li:last-child { padding-bottom: 0; }
+.next h3 { margin: 0 0 0.4rem; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); line-height: 1.18; text-wrap: balance; }
+.next p { margin: 0; line-height: 1.55; color: var(--text-muted); }
+
+.work { margin: 1.5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+
+.work li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 0.25rem 2rem;
   margin: 0;
-  color: var(--text-muted);
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.start-here {
-  margin: 0.9rem 0 0;
-  font-size: var(--fs-small);
-  color: var(--text-muted);
+.work h3 { margin: 0; line-height: 1.35; }
+.work h3 span { display: block; font-family: var(--font-body); font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
+.work p { margin: 0; line-height: 1.55; }
+.work-years { font-size: var(--fs-small); color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+.work-study { margin: 1.25rem 0 0; font-size: var(--fs-small); color: var(--text-muted); }
+
+.sketches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 2rem 4rem;
+}
+
+.sketches-photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 100%;
+  margin: 0;
+  padding: 8px;
+  border-radius: 0;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  transform: rotate(-1.5deg);
+}
+
+.sketches p { max-width: 32rem; }
+
+/* Between phones and full width, the headline runs across the page and the drawing starts level with
+   the introduction */
+@media (min-width: 721px) and (max-width: 1080px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; gap: 1.5rem 2.5rem; padding-top: 2rem; }
+  .hero-text { display: contents; }
+  .hero-title { grid-column: 1 / -1; }
+  .hero h1 { margin: 0; font-size: clamp(2.6rem, 5.6vw, 3.6rem); }
+  .hero-links { display: grid; grid-template-columns: max-content max-content; }
+  .hero-links .button { grid-column: 1 / -1; justify-self: start; }
+}
+
+@media (max-width: 860px) {
+  .experiments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work li { grid-template-columns: 6.5rem minmax(0, 1fr); }
+  .work p { grid-column: 2; }
+}
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 1.75rem; }
+  .dots { width: min(100%, 30rem); margin: 0 auto; }
+  .dots figcaption { position: static; margin: 0 0 0.75rem; color: var(--text-muted); }
+  .dots.ready { display: flex; flex-direction: column-reverse; }
+  .band, .home-section { padding-top: 3rem; }
+  .band { padding-bottom: 3rem; }
+  .next-section h2 { max-width: none; margin-bottom: 1.75rem; }
+  .next-section, .sketches { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Phones: each experiment is a row, with its drawing small beside it */
+@media (max-width: 560px) {
+  .experiments { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .experiments li { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 1rem; align-content: start; }
+  .art { --edge: 4px; grid-row: 1 / 3; align-self: start; aspect-ratio: 1; margin: 0.2rem 0 0; }
+  .art.open { --lens: 28px; }
+  .experiments h3 { font-size: 1.1rem; }
+  .hero-links { column-gap: 1rem; }
+  .hero-links .button { padding: 0 0.9rem; }
+  .work li { grid-template-columns: minmax(0, 1fr); }
+  .work p { grid-column: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art { transition: none; }
 }
 
 
 /* -------------------------
-   Post List (Home)
+   Post List (the archive)
    ------------------------- */
 
 .post-list {
@@ -566,38 +799,6 @@ td small { white-space: nowrap; }
 }
 
 .post-list li:first-child { border-top: 1px solid var(--border-soft); }
-
-/* The home page's rows: the post's drawing as a small card, then the date, title and description */
-.post-list-drawings li {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  grid-template-rows: auto auto auto 1fr;
-  align-items: start;
-  gap: 0 1.25rem;
-  padding: 1.25rem 0;
-}
-
-.post-list-drawings li > * { grid-column: 2; }
-
-.post-thumb {
-  grid-column: 1;
-  grid-row: 1 / -1;
-  width: 72px;
-  height: auto;
-  margin: 0.2rem 0 0;
-  padding: 3px;
-  border-radius: 0;
-  background: var(--card);
-  box-shadow: var(--card-shadow);
-  transform: rotate(-2deg);
-}
-
-.post-list-drawings li > .post-thumb { grid-column: 1; }
-.post-list li:nth-child(even) .post-thumb { transform: rotate(1.5deg); }
-
-@media screen {
-  :root[data-theme="dark"] .post-thumb { filter: brightness(0.92); }
-}
 
 .post-date {
   font-size: var(--fs-small);
@@ -638,8 +839,6 @@ td small { white-space: nowrap; }
 
 @media (max-width: 480px) {
   .post-list li { flex-direction: column; gap: 0.15rem; }
-  .post-list-drawings li { grid-template-columns: 56px minmax(0, 1fr); gap: 0 1rem; }
-  .post-thumb { width: 56px; }
 }
 
 .post-entry { min-width: 0; }
@@ -940,25 +1139,6 @@ td small { white-space: nowrap; }
   font-size: var(--fs-small);
   color: var(--text-muted);
 }
-
-
-/* -------------------------
-   Pagination
-   ------------------------- */
-
-.pagination {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 3.5rem 0;
-  font-size: var(--fs-small);
-  font-weight: 500;
-}
-
-.pagination a { padding: 0.4rem 0; }
-
-/* No older or newer page: keep the space, show nothing */
-.pagination-disabled { visibility: hidden; }
 
 
 /* -------------------------

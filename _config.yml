@@ -5,7 +5,6 @@ tagline:             'Testing what I think I know'
 description:         'A learning journal: ML, OMSCS and whatever currently has my attention. Feynman-ish: if I cannot explain it clearly, I probably do not understand it yet.'
 url:                 https://nishzsche.github.io
 baseurl:             ''
-paginate:            5
 permalink:           pretty
 # Post dates are written in IST. Without this, GitHub Pages builds in UTC, and a post dated
 # before 05:30 IST gets the previous day's date and URL.
@@ -19,7 +18,6 @@ author:
 
 # Gems: GitHub Pages runs only the plugins listed here, whatever the Gemfile says
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap   # sitemap.xml and robots.txt
 
 # Not published. GitHub Pages turns Markdown without front matter into pages, so repo docs go here.

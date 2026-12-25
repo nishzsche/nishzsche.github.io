@@ -1,54 +1,98 @@
 ---
 layout: default
 title: Home
+body_class: home
+description: "Nishanth Rajamani, machine learning engineer. Experiments on AI models with real data, and the guesses written down first."
 ---
 
-{% if paginator.page == 1 %}
-<div class="home-intro">
-  <h1 class="site-tagline">{{ site.tagline }}</h1>
-  <p class="site-hook">I put AI models through experiments on real data, and write down my guesses before I look.</p>
-  <p class="site-intro">
-    I'm <a href="{{ site.baseurl }}/about">{{ site.author.name }}</a>, a Lead Machine Learning Engineer.
-    I've spent a decade building ML systems, from credit-risk models in fintech to insurance triage today.
-  </p>
-  {% comment %} New readers start at part 1 of the series (the oldest post with that series key) {% endcomment %}
-  {% assign start = site.posts | where: "series", "can-ai-know-when-its-wrong" | last %}
-  {% if start %}
-  <p class="start-here">New here? Start with part 1: <a href="{{ site.baseurl }}{{ start.url }}">{{ start.title }}</a></p>
-  {% endif %}
-</div>
-{% endif %}
-
-<ul class="post-list post-list-drawings">
-  {% for post in paginator.posts %}
-  <li>
-    {% comment %} The post's drawing, small; the title link names the post, so the thumbnail is decorative {% endcomment %}
-    {% if post.icon %}<img class="post-thumb" src="{{ post.icon | replace: '/drawings/', '/drawings/thumbs/' | relative_url }}" alt="" width="400" height="400" loading="lazy" decoding="async">{% endif %}
-    <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
-    <div class="post-entry">
-      <a class="post-link" href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
-      {% include series.html post=post mode="label" %}
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-title">
+      <p class="hero-name">Nishanth Rajamani</p>
+      <h1>I build machine learning systems, and test what I think I know.</h1>
     </div>
-    {% if post.description %}<p class="post-desc">{{ post.description }}</p>{% endif %}
-  </li>
-  {% endfor %}
-</ul>
+    <div class="hero-about">
+      <p class="hero-intro">I've spent a decade building them, from credit risk in fintech to insurance triage. Here I write down my guess, run the experiment and publish what happened, right or wrong.</p>
+      <p class="hero-links">
+        <a class="button" href="#experiments">See the experiments</a>
+        <a href="{{ site.author.linkedin }}">LinkedIn</a>
+        <a href="https://github.com/nishzsche">GitHub</a>
+      </p>
+    </div>
+  </div>
 
-{% if paginator.total_pages > 1 %}
-<div class="pagination">
-  {% if paginator.next_page %}
-    <a href="{{ paginator.next_page_path | prepend: site.baseurl }}">&#8592; Older</a>
-  {% else %}
-    <span class="pagination-disabled">&#8592; Older</span>
-  {% endif %}
-  {% if paginator.previous_page %}
-    {% if paginator.previous_page == 1 %}
-      <a href="{{ site.baseurl }}/">Newer &#8594;</a>
-    {% else %}
-      <a href="{{ paginator.previous_page_path | prepend: site.baseurl }}">Newer &#8594;</a>
-    {% endif %}
-  {% else %}
-    <span class="pagination-disabled">Newer &#8594;</span>
-  {% endif %}
-</div>
+  <figure class="dots">
+    <canvas role="img" aria-label="My sketch of The Scream, overwhelmed by unread messages, drawn in dots"></canvas>
+    <figcaption>My take on The Scream, in dots. Go on, poke it.</figcaption>
+  </figure>
+</section>
+
+{% comment %} One ink for the experiments' drawings: shades of grey become shades of the band's purple,
+from ink to paper. Used by the CSS as url(#purple-ink); the files themselves keep their colours {% endcomment %}
+<svg class="filters" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="purple-ink" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0.3 0.55 0.15 0 0  0.3 0.55 0.15 0 0  0.3 0.55 0.15 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.204 0.357 0.643 0.937 1.000"/>
+      <feFuncG type="table" tableValues="0.078 0.173 0.490 0.894 0.992"/>
+      <feFuncB type="table" tableValues="0.251 0.408 0.694 0.941 0.976"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<section class="band" id="experiments">
+  <div class="band-inner">
+    <header class="section-head">
+      <h2>Experiments</h2>
+      <p>Each one starts with a question and a guess. The code and data are public, so you can check me.</p>
+      <p class="section-links"><a href="{{ '/archive/' | relative_url }}">All posts by series and topic</a></p>
+    </header>
+    <ol class="experiments">
+      {% for post in site.posts limit: 6 %}
+      <li>
+        {% comment %} The title link names the post, so the drawing is decorative {% endcomment %}
+        {% if post.icon %}<span class="art"><img src="{{ post.icon | replace: '/drawings/', '/drawings/thumbs/' | relative_url }}" srcset="{{ post.icon | replace: '/drawings/', '/drawings/thumbs/' | relative_url }} 400w, {{ post.icon | relative_url }} 1024w" sizes="(max-width: 560px) 88px, (max-width: 860px) 45vw, {% if forloop.first %}730px{% else %}350px{% endif %}" alt="" width="400" height="400" loading="lazy" decoding="async"></span>{% endif %}
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p>{{ post.description }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% if site.data.next.size > 0 %}
+<section class="home-section next-section" id="next">
+  <h2>What I want to test next</h2>
+  <ul class="next">
+    {% for item in site.data.next %}
+    <li>
+      <h3>{{ item.question }}</h3>
+      <p>{{ item.about }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
 {% endif %}
+
+<section class="home-section" id="work">
+  <h2>Work</h2>
+  <ul class="work">
+    {% for job in site.data.work %}
+    <li>
+      <span class="work-years">{{ job.years }}</span>
+      <h3>{{ job.place }}<span>{{ job.role }}</span></h3>
+      <p>{{ job.what }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="work-study">Studying for an M.S. in Computer Science at Georgia Tech, online. B.E. in Electrical and Electronics Engineering.</p>
+</section>
+
+<section class="home-section sketches">
+  <a class="sketches-photo" href="{{ '/about/' | relative_url }}"><img src="{{ '/public/drawings/home.jpg' | relative_url }}" alt="{{ site.data.drawings.home | escape }}" width="769" height="1024" loading="lazy" decoding="async"></a>
+  <div>
+    <h2>I also draw what's in front of me</h2>
+    <p>This ice-cream truck gave the site its purple. Holding a sketch up against the real thing is a good habit for models too. Every post here carries a page from my sketchbook.</p>
+    <p><a href="{{ '/about/' | relative_url }}">More about me, and the rest of the sketchbook</a></p>
+  </div>
+</section>
