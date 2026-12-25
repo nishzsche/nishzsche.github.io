@@ -393,8 +393,10 @@ Every published post's tags show at its foot and link to its topic on `/archive/
 
 Posts that belong together get `series: <key>` in their front matter, with the key's title and
 one-line description in `_data/series.yml`. Parts number themselves by date, so publishing the
-next part needs no other change. The home page shows the six
-newest posts, whatever their series. Series posts show "Part N of M" in their header, every part at their foot, and the series at the top of `/archive/`.
+next part needs no other change. Give each part a `question:` too: the home page groups posts
+by series, in reading order, and shows each part's question above its title. Series posts show
+"Part N of M" in their header, every part at their foot, and the series at the top of
+`/archive/`.
 A review copy can carry `series:` already: it shows nothing until it is moved to `_posts/`.
 
 ---

@@ -36,6 +36,10 @@
     {%- endif -%}
     {% endfor %}
   </ol>
+  {%- assign s_next = s_parts[s_index] -%}
+  {%- if s_next %}
+  <p class="series-box-next">Next, part {{ s_index | plus: 1 }}: <a href="{{ site.baseurl }}{{ s_next.url }}">{{ s_next.title }}</a></p>
+  {%- endif %}
   {%- if s_info.methods %}
   <p class="series-box-methods">How every part is measured, and the caveats they share: <a href="{{ s_info.methods | relative_url }}">methods</a></p>
   {%- endif %}

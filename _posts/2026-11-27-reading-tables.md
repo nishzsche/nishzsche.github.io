@@ -4,6 +4,7 @@ title: "Why AI can write code but struggle to read a table"
 date: 2026-11-27 16:55:00 +0530
 tags: [deep-learning, mlops, experiment]
 series: can-ai-know-when-its-wrong
+question: "Does the layout of the numbers change the answer?"
 description: "Six AI models read the same 2,000 credit-card customers as a table, as sentences, as CSV and as JSON. Not one number changed, but the answers did."
 image: /public/images/reading-tables/social-card.png
 image_alt: "Why AI can write code but struggle to read a table. Each AI model's ranking (AUC) of the same 2,000 customers in six layouts of the same numbers: Laya from 0.478 with JSON to 0.716 with sentences, Kev-4B from 0.594 with the original table to 0.729 with JSON, and Qwen3.5-4B, Jev, Kev-0.8B and GPT-6.2 Sol between 0.69 and 0.76."

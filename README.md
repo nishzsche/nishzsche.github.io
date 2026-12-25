@@ -66,7 +66,8 @@ There's no notebook pipeline any more: `notebooks/` keeps two old notebooks for 
 
 `index.html` is the portfolio page:
 - **The dots** (`public/js/dots.js`) are my sketch of The Scream in dots.
-- **Experiments** are the six newest posts, each with its drawing and description. The drawings are tinted
+- **Experiments** are grouped by series, in reading order. Each part shows its drawing, the `question:` from its
+  front matter and its title. The drawings are tinted
   purple, and the cursor opens a round window onto their real colours (`public/js/reveal.js`).
 - **What I want to test next** comes from `_data/next.yml`. Delete a question when its post is published.
 - **Work** comes from `_data/work.yml`.
