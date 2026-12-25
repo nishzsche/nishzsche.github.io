@@ -4,7 +4,7 @@
 
   <title>
     {% if page.url == "/" %}
-      {{ site.title }} &middot; {{ site.tagline }}
+      {{ site.author.name }} &middot; {{ site.title }}
     {% else %}
       {{ page.title }} &middot; {{ site.title }}
     {% endif %}
@@ -18,7 +18,7 @@
     Site-wide fallback image: og_image and og_image_alt in _config.yml.
   {% endcomment %}
   {% if page.url == "/" %}
-    {% assign page_title = site.title %}
+    {% assign page_title = site.author.name | append: ' · ' | append: site.title %}
   {% else %}
     {% assign page_title = page.title | default: site.title %}
   {% endif %}
@@ -107,6 +107,9 @@
       if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171614');
     })();
   </script>
+
+  <!-- The headings' font, fetched early so titles don't shift -->
+  <link rel="preload" href="{{ '/public/fonts/familjen-grotesk.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
   <!-- CSS. ?v= is the build time, so after each deploy browsers fetch the new styles instead of
        pairing the new page with a stylesheet they saved earlier (GitHub Pages lets them keep it
