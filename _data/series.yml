@@ -2,9 +2,11 @@
 # Parts number themselves by date among published posts (_posts/), so nothing here needs updating
 # when a part is published. Shown under titles on the home page, in each part's header and end
 # list (_includes/series.html), and at the top of /archive/. `methods:` (optional) is a page
-# explaining the measures and shared caveats once; the end list links to it.
+# explaining the measures and shared caveats once; the end list links to it. `story:` (optional)
+# introduces the series on the home page, in place of the description.
 can-ai-know-when-its-wrong:
   title: "Can AI know when it's wrong?"
   description: "Do AI models' percentages come true? Tested on real credit-card customers."
+  story: "I asked AI models how risky real credit-card customers were, then checked if their percentages came true. Each answer raised the next question, so read them in order."
   code: https://github.com/nishzsche/can-ai-know-when-its-wrong
   methods: /methods/

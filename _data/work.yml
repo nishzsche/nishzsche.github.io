@@ -1,0 +1,17 @@
+# The "Work" list on the home page, newest first.
+- years: "2025-2026"
+  role: Lead Machine Learning Engineer
+  place: OIP Insurtech
+  what: "Led the machine learning team on BoundAI, an AI-driven insurance triage product."
+- years: "2023-2025"
+  role: Senior Data Scientist
+  place: Ramboll
+  what: "Built language-model tools that review NDAs for legal risk and find the themes in customer survey comments. Set up MLOps on Azure."
+- years: "2015-2023"
+  role: Software Engineer to Manager, Data Science
+  place: ADF Data Science
+  what: "Credit-risk and fraud models for lending, then contact-centre analytics, then a team building an ML framework for fintech."
+- years: "Since 2024"
+  role: Volunteer
+  place: WWF India
+  what: "Tracking public tenders for roads and other construction that could cut through the Godavari tiger corridor."

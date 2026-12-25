@@ -3,13 +3,12 @@
   Parts number themselves by date among published posts, so a review copy (a page, not a post)
   renders nothing until it is moved to _posts/.
 
-  mode="label"  the line under a title on the home page (pass post=post)
   mode="meta"   "Part 2 of 4 in ..." in the post header
   mode="box"    every part, listed at the end of the post
 
   Variables start with s_ because an include's assigns leak into the page that includes it.
 {% endcomment %}
-{%- if include.post -%}{%- assign s_post = include.post -%}{%- else -%}{%- assign s_post = page -%}{%- endif -%}
+{%- assign s_post = page -%}
 {%- assign s_info = site.data.series[s_post.series] -%}
 {%- if s_info -%}
   {%- assign s_parts = site.posts | where: "series", s_post.series | reverse -%}
@@ -21,9 +20,6 @@
 
   {%- if s_index > 0 -%}
     {%- case include.mode -%}
-
-    {%- when "label" -%}
-<span class="post-series">{{ s_info.title }} &middot; Part&nbsp;{{ s_index }}</span>
 
     {%- when "meta" -%}
 <span class="series-part">Part {{ s_index }} of {{ s_parts.size }} in <a href="{{ s_link }}">{{ s_info.title }}</a></span>
@@ -40,6 +36,10 @@
     {%- endif -%}
     {% endfor %}
   </ol>
+  {%- assign s_next = s_parts[s_index] -%}
+  {%- if s_next %}
+  <p class="series-box-next">Next, part {{ s_index | plus: 1 }}: <a href="{{ site.baseurl }}{{ s_next.url }}">{{ s_next.title }}</a></p>
+  {%- endif %}
   {%- if s_info.methods %}
   <p class="series-box-methods">How every part is measured, and the caveats they share: <a href="{{ s_info.methods | relative_url }}">methods</a></p>
   {%- endif %}

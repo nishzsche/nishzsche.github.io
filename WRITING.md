@@ -173,8 +173,9 @@ social card), and `toc: true` for anything long.
 
 **The guess on the home page:** `guess:` is one guess you got wrong, in the words of the post's
 "My guess / What happened" table, and `guess_result:` is what happened. The home page crosses
-the guess out. It also counts every ✓ and ✗ in the published posts for the running score, so
-use those two marks only in that table. Leave both keys out if the post made no guesses.
+the guess out. Leave both keys out if the post made no guesses, or got none wrong. The home
+page also keeps a running score from the published posts' tables, so start every "What
+happened" cell with ✓, ✗ or "Half right".
 
 **After publishing:** a correction or an added caveat gets a note, not a silent edit. Add it
 to the post's front matter and the layout lists it at the end of the post:
@@ -398,8 +399,10 @@ Every published post's tags show at its foot and link to its topic on `/archive/
 
 Posts that belong together get `series: <key>` in their front matter, with the key's title and
 one-line description in `_data/series.yml`. Parts number themselves by date, so publishing the
-next part needs no other change. Series posts show "Part N" under their title on the home page,
-"Part N of M" in their header, every part at their foot, and the series at the top of `/archive/`.
+next part needs no other change. Give each part a `question:` too: the home page groups posts
+by series, in reading order, and shows each part's question above its title. Series posts show
+"Part N of M" in their header, every part at their foot, and the series at the top of
+`/archive/`.
 A review copy can carry `series:` already: it shows nothing until it is moved to `_posts/`.
 
 ---

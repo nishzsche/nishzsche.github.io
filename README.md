@@ -45,9 +45,8 @@ bundle exec jekyll serve --drafts
 ### Drawings
 
 My sketchbook (Inktober 2026, plus `home.jpg`, the park sketch held up in the park) shows up as cards, each a page pasted on slightly askew:
-- **Beside each post's title:** a drawing chosen for that post, with a line tying it to the post. In the post's front matter: `icon: /public/drawings/<id>.jpg` and `icon_caption: "Inktober #N, Prompt: ..."`. The same drawing is the post's thumbnail on the home page.
+- **Beside each post's title:** a drawing chosen for that post, with a line tying it to the post. In the post's front matter: `icon: /public/drawings/<id>.jpg` and `icon_caption: "Inktober #N, Prompt: ..."`. The same drawing goes with the post on the home page.
 - **At the top of About:** the park sketch (`drawing:` in its front matter; any `layout: page` page can set one).
-- **On the home page:** the park sketch again, large, beside the headline, and a row of six pages at the foot (`picks` in `index.html`).
 - **On the 404 page:** The Scream.
 - **In the slideshow at the end of About:** every Inktober drawing.
 
@@ -62,6 +61,18 @@ It crops each new drawing to a square (`public/drawings/`, 1024 px, plus a 400 p
 The default link-preview card (`public/site-card.png`, for pages without their own `image:`) is made by `uv run scripts/site_card.py`.
 
 There's no notebook pipeline any more: `notebooks/` keeps two old notebooks for reference and isn't published.
+
+### The home page
+
+`index.html` is the portfolio page:
+- **The dots** (`public/js/dots.js`) are my sketch of The Scream in dots.
+- **Experiments** are grouped by series, in reading order. Each part shows its drawing, the `question:` from its
+  front matter and its title. The drawings are tinted
+  purple, and the cursor opens a round window onto their real colours (`public/js/reveal.js`).
+- **The running score** counts the outcomes in every post's "My guess / What happened" table. An experiment with
+  `guess:` and `guess_result:` in its front matter shows that guess crossed out (see WRITING.md).
+- **What I want to test next** comes from `_data/next.yml`. Delete a question when its post is published.
+- **Work** comes from `_data/work.yml`.
 
 ### Writing guide
 
@@ -79,7 +90,7 @@ See [`WRITING.md`](WRITING.md) for:
 ```
 ├── _layouts/          # default, post, page layouts
 ├── _includes/         # head.html (meta, OG tags, CSS), series.html, charts, comments
-├── _data/             # series.yml (post series), charts.yml, drawings.yml
+├── _data/             # work.yml and next.yml (home page), series.yml (post series), charts.yml, drawings.yml
 ├── _posts/            # published posts
 ├── _drafts/           # drafts and templates; short posts live in GitHub Issues
 │   ├── _template.md   # three-move post template

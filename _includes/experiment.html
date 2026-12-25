@@ -1,0 +1,19 @@
+{% comment %}
+  One experiment on the home page: its drawing, the question it asks and its title.
+  post, and for a series: part (its number), first and newest.
+  A post with `guess:` and `guess_result:` also shows that guess crossed out, and what happened.
+{% endcomment %}
+{% assign e_icon = include.post.icon %}
+{% if e_icon %}{% assign e_thumb = e_icon | replace: '/drawings/', '/drawings/thumbs/' | relative_url %}
+{% comment %} The title link names the post, so the drawing is decorative {% endcomment %}
+<span class="art"><img src="{{ e_thumb }}" srcset="{{ e_thumb }} 400w, {{ e_icon | relative_url }} 1024w" sizes="(max-width: 560px) 72px, 152px" alt="" width="400" height="400" loading="lazy" decoding="async"></span>{% endif %}
+<div class="experiment-text">
+  {% if include.part %}<p class="part">Part {{ include.part }}{% if include.first %}, start here{% elsif include.newest %}, newest{% endif %}</p>{% endif %}
+  {% if include.post.question %}<p class="question">{{ include.post.question }}</p>{% endif %}
+  <h4><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h4>
+  {% unless include.post.question %}<p>{{ include.post.description }}</p>{% endunless %}
+  {% if include.post.guess %}<dl class="guess">
+    <dt>My guess</dt><dd><s>{{ include.post.guess }}</s></dd>
+    <dt>What happened</dt><dd>{{ include.post.guess_result }}</dd>
+  </dl>{% endif %}
+</div>

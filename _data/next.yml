@@ -1,0 +1,10 @@
+# "What I want to test next" on the home page: open questions, not promises. The first is the one
+# being worked on. Delete a question when its post is published (it then shows among the experiments).
+- question: "Can AI find the one sentence that matters in a 50-page contract?"
+  about: "Three ways to search 510 real contracts, and what went wrong when they missed."
+- question: "How do you know an AI read a document correctly?"
+  about: "Tests that catch the one wrong field that an overall score hides."
+- question: "When does one agent beat a team of them?"
+  about: "The same job done both ways, compared on accuracy, time and cost."
+- question: "Can a document trick the AI that reads it?"
+  about: "Hidden instructions, how often they work, and which defences hold."
