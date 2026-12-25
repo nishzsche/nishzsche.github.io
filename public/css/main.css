@@ -1,8 +1,9 @@
 /*
  * Learning Curve - main.css
- * Sidebar-free, centred column.
+ * Sidebar-free, centred column: 700px for reading, 1040px for the home page.
  * Palette: warm paper, ink, and one ice-cream-truck purple (from the park sketch on About) kept for links, the active
  * contents item and focus rings, never for fills. The frame stays quiet so the drawings can speak.
+ * Pen marks (a stroke through a wrong guess, a line under a phrase) are ink, like the drawings.
  */
 
 
@@ -26,6 +27,8 @@
   --veil:         rgba(250, 248, 243, 0.80);  /* translucent paper (sketchbook arrows on phones) */
   --card:         #fffdf9;   /* the paper a drawing is mounted on */
   --card-shadow:  0 1px 2px rgba(28, 25, 23, 0.10), 0 8px 18px -10px rgba(28, 25, 23, 0.35);
+  --pen-strike:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6C14 3 25 7 38 5S62 4 74 6S92 3 99 4' fill='none' stroke='%231c1917' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --pen-line:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6C20 3 44 3 62 4S90 6 99 3' fill='none' stroke='%231c1917' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 
   /* Type scale: body is 1rem (18px, 16px on phones); headings 1.05, 1.25 and 1.75rem */
   --fs-small:     0.85rem;   /* meta, nav, captions, tables, contents box, footer */
@@ -55,6 +58,8 @@
     --veil:         rgba(23, 22, 20, 0.80);
     --card:         #ebe5d8;   /* still paper in the dark: drawings never go on black */
     --card-shadow:  0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 22px -10px rgba(0, 0, 0, 0.8);
+    --pen-strike:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6C14 3 25 7 38 5S62 4 74 6S92 3 99 4' fill='none' stroke='%23e8e4dc' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    --pen-line:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6C20 3 44 3 62 4S90 6 99 3' fill='none' stroke='%23e8e4dc' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
     color-scheme: dark;
   }
 }
@@ -111,6 +116,9 @@ body { margin: 0; padding: 0; }
   padding: 0 1.5rem;
 }
 
+/* The home page (front matter `wide: true`) */
+.container-wide { max-width: 1040px; }
+
 
 /* -------------------------
    Navigation
@@ -137,7 +145,7 @@ body { margin: 0; padding: 0; }
 
 .site-title {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
   letter-spacing: -0.02em;
 }
@@ -195,7 +203,7 @@ body { margin: 0; padding: 0; }
 
 h1, h2, h3, h4, h5, h6 {
   margin: 2.25rem 0 0.6rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
   color: var(--text);
   letter-spacing: -0.02em;
@@ -221,6 +229,8 @@ a:hover { color: var(--accent-dark); text-decoration: underline; }
 .page a,
 .site-intro a,
 .start-here a,
+.site-score a,
+.home-sketches p a,
 .post-meta a,
 .series-box-title a,
 .series-box-methods a,
@@ -237,6 +247,8 @@ a:hover { color: var(--accent-dark); text-decoration: underline; }
 .page a:hover,
 .site-intro a:hover,
 .start-here a:hover,
+.site-score a:hover,
+.home-sketches p a:hover,
 .post-meta a:hover,
 .series-box-title a:hover,
 .series-box-methods a:hover,
@@ -503,44 +515,101 @@ td small { white-space: nowrap; }
 
 
 /* -------------------------
-   Home tagline
+   Home intro
    ------------------------- */
 
-/* Homepage intro: the tagline (the page's h1) and who writes this */
-.home-intro {
-  margin: -1.75rem 0 2.5rem;   /* pulls up close under the nav rule */
-}
+/* What the blog is and who writes it, beside the park sketch (under it on phones) */
+.home-intro { margin-bottom: 4rem; }
 
 .site-tagline {
-  font-size: var(--fs-small);
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.75;
-  color: var(--text-muted);
   margin: 0 0 0.75rem;
-  letter-spacing: 0.01em;
+  font-size: 1rem;
+  color: var(--text-muted);
 }
 
-/* What the blog is, in one line, then who writes it */
 .site-hook {
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-  margin: 0 0 0.75rem;
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.75rem, 1.1rem + 2.5vw, 2.5rem);
+  line-height: 1.2;
+  text-wrap: pretty;
 }
 
 .site-intro {
-  font-size: 1rem;
-  line-height: 1.6;
+  max-width: 34rem;
   margin: 0;
+  line-height: 1.6;
   color: var(--text-muted);
 }
 
-.start-here {
-  margin: 0.9rem 0 0;
+.site-score,
+.start-here { margin: 1rem 0 0; line-height: 1.6; }
+.start-here { color: var(--text-muted); }
+
+.home-intro .home-photo { width: min(320px, 85%); margin: 2.5rem auto 0; }
+
+@media (min-width: 800px) {
+  .home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  .home-intro .home-photo { width: auto; margin: 0; }
+}
+
+/* Pen marks. Each wrapped line gets its own stroke (box-decoration-break). */
+.pen-underline,
+.guess s {
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.pen-underline {
+  padding-bottom: 0.1em;
+  background-image: var(--pen-line);
+  background-position: 0 100%;
+  background-size: 100% 0.25em;
+}
+
+.guess s {
+  text-decoration: none;
+  background-image: var(--pen-strike);
+  background-position: 0 60%;
+  background-size: 100% 0.6em;
+}
+
+/* A guess I got wrong, crossed out, and what happened */
+.guess {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 1.25rem;
+  margin: 1rem 0 0;
   font-size: var(--fs-small);
-  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.guess dt { color: var(--text-subtle); }
+.guess dd { margin: 0; }
+
+/* A few sketchbook pages at the foot of the home page */
+.home-sketches { margin-top: 4rem; }
+.home-sketches h2 { margin: 0 0 0.25rem; }
+.home-sketches p { color: var(--text-muted); }
+
+.home-sketches-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.home-sketches-row .drawing-card:nth-child(even) a { transform: rotate(1.5deg); }
+.home-sketches-row .drawing-card:nth-child(3n) a { transform: rotate(-0.5deg); }
+.home-sketches-row .drawing-card a:hover { transform: rotate(0deg); }
+
+@media (min-width: 800px) {
+  .home-sketches-row { grid-template-columns: repeat(6, 1fr); }
 }
 
 
@@ -567,25 +636,28 @@ td small { white-space: nowrap; }
 
 .post-list li:first-child { border-top: 1px solid var(--border-soft); }
 
-/* The home page's rows: the post's drawing as a small card, then the date, title and description */
+/* The home page's rows: the post's drawing as a card, then the date, title, description and guess */
 .post-list-drawings li {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-columns: 200px minmax(0, 1fr);
   grid-template-rows: auto auto auto 1fr;
   align-items: start;
-  gap: 0 1.25rem;
-  padding: 1.25rem 0;
+  gap: 0 2.5rem;
+  padding: 2.5rem 0;
 }
+
+.post-list-drawings .post-link { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.post-list-drawings .post-desc { max-width: 38rem; margin-top: 0.75rem; font-size: 1rem; line-height: 1.6; }
 
 .post-list-drawings li > * { grid-column: 2; }
 
 .post-thumb {
   grid-column: 1;
   grid-row: 1 / -1;
-  width: 72px;
+  width: 100%;
   height: auto;
-  margin: 0.2rem 0 0;
-  padding: 3px;
+  margin: 0.25rem 0 0;
+  padding: 6px;
   border-radius: 0;
   background: var(--card);
   box-shadow: var(--card-shadow);
@@ -638,8 +710,14 @@ td small { white-space: nowrap; }
 
 @media (max-width: 480px) {
   .post-list li { flex-direction: column; gap: 0.15rem; }
-  .post-list-drawings li { grid-template-columns: 56px minmax(0, 1fr); gap: 0 1rem; }
-  .post-thumb { width: 56px; }
+}
+
+@media (max-width: 640px) {
+  .post-list-drawings li { grid-template-columns: 88px minmax(0, 1fr); gap: 0 1.25rem; padding: 2rem 0; }
+  .post-list-drawings .post-link { font-size: 1.15rem; }
+  .post-list-drawings .post-thumb { grid-row: 1 / span 2; padding: 4px; }
+  .post-list-drawings .post-desc,
+  .post-list-drawings .guess { grid-column: 1 / -1; }
 }
 
 .post-entry { min-width: 0; }
@@ -706,7 +784,7 @@ td small { white-space: nowrap; }
 @media (min-width: 640px) {
   .post-header.has-drawing {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 160px;
+    grid-template-columns: minmax(0, 1fr) 200px;
     grid-template-rows: auto auto auto 1fr;
     column-gap: 2rem;
   }
@@ -730,7 +808,8 @@ td small { white-space: nowrap; }
 .not-found .drawing-card-page { margin-bottom: 2rem; }
 
 .post-title {
-  font-size: 1.75rem;
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.1rem);
+  text-wrap: balance;
   margin: 0 0 0.75rem;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -752,8 +831,9 @@ td small { white-space: nowrap; }
   align-items: center;
 }
 
-.reading-time::before,
-.series-part::before {
+.series-part { flex-basis: 100%; }
+
+.reading-time::before {
   content: '·';
   margin-right: 0.5rem;
   color: var(--border);
@@ -911,8 +991,6 @@ td small { white-space: nowrap; }
   margin: 3rem 0 0;
   font-size: var(--fs-small);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-subtle);
 }
 
@@ -1032,8 +1110,6 @@ td small { white-space: nowrap; }
     margin: 0 0 0.6rem;
     font-size: var(--fs-xsmall);
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--text-subtle);
   }
 }

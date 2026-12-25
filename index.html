@@ -1,21 +1,34 @@
 ---
 layout: default
 title: Home
+wide: true
 ---
 
 {% if paginator.page == 1 %}
+{% comment %} The running score: every ✓ and ✗ in the posts' "My guess / What happened" tables {% endcomment %}
+{% assign right = 0 %}{% assign wrong = 0 %}
+{% for post in site.posts %}
+  {% assign post_right = post.content | split: "✓" | size | minus: 1 %}
+  {% assign post_wrong = post.content | split: "✗" | size | minus: 1 %}
+  {% assign right = right | plus: post_right %}
+  {% assign wrong = wrong | plus: post_wrong %}
+{% endfor %}
 <div class="home-intro">
-  <h1 class="site-tagline">{{ site.tagline }}</h1>
-  <p class="site-hook">I put AI models through experiments on real data, and write down my guesses before I look.</p>
+  <div class="home-words">
+  <p class="site-tagline">{{ site.tagline }}</p>
+  <h1 class="site-hook">I put AI models through experiments on real data, and <span class="pen-underline">write down my guesses</span> before I look.</h1>
   <p class="site-intro">
     I'm <a href="{{ site.baseurl }}/about">{{ site.author.name }}</a>, a Lead Machine Learning Engineer.
     I've spent a decade building ML systems, from credit-risk models in fintech to insurance triage today.
   </p>
+  <p class="site-score"><strong>{{ right | plus: wrong }} guesses so far, {{ right }} right.</strong> <a href="{{ site.baseurl }}/methods/#how-i-keep-myself-honest">How I keep myself honest</a></p>
   {% comment %} New readers start at part 1 of the series (the oldest post with that series key) {% endcomment %}
   {% assign start = site.posts | where: "series", "can-ai-know-when-its-wrong" | last %}
   {% if start %}
   <p class="start-here">New here? Start with part 1: <a href="{{ site.baseurl }}{{ start.url }}">{{ start.title }}</a></p>
   {% endif %}
+  </div>
+  {% include drawing.html src="/public/drawings/home.jpg" full=true width=769 height=1024 class="home-photo" caption="My version, held up against the real thing. The experiments work the same way." %}
 </div>
 {% endif %}
 
@@ -30,6 +43,16 @@ title: Home
       {% include series.html post=post mode="label" %}
     </div>
     {% if post.description %}<p class="post-desc">{{ post.description }}</p>{% endif %}
+    {% comment %} One guess I got wrong, crossed out in pen (front matter `guess:` and `guess_result:`) {% endcomment %}
+    {% if post.guess %}
+    {% assign post_right = post.content | split: "✓" | size | minus: 1 %}
+    {% assign post_wrong = post.content | split: "✗" | size | minus: 1 %}
+    <dl class="guess">
+      <dt>My guess</dt><dd><s>{{ post.guess }}</s></dd>
+      <dt>What happened</dt><dd>{{ post.guess_result }}</dd>
+      <dt>Score</dt><dd>{{ post_right }} of {{ post_right | plus: post_wrong }} guesses right</dd>
+    </dl>
+    {% endif %}
   </li>
   {% endfor %}
 </ul>
@@ -51,4 +74,15 @@ title: Home
     <span class="pagination-disabled">Newer &#8594;</span>
   {% endif %}
 </div>
+{% endif %}
+
+{% if paginator.page == 1 %}
+<section class="home-sketches">
+  <h2>From my sketchbook</h2>
+  <p>Inktober 2026, one word a day. The rest are on <a href="{{ site.baseurl }}/about#from-my-sketchbook">About</a>.</p>
+  <div class="home-sketches-row">
+    {% assign picks = "20261004-153005,20261011-135317,20261028-175141,20261008-171552,20261002-142819,20261026-152944" | split: "," %}
+    {% for id in picks %}{% assign src = "/public/drawings/" | append: id | append: ".jpg" %}{% include drawing.html src=src %}{% endfor %}
+  </div>
+</section>
 {% endif %}

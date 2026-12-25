@@ -23,7 +23,7 @@
     {%- case include.mode -%}
 
     {%- when "label" -%}
-<span class="post-series">{{ s_info.title }} &middot; Part {{ s_index }}</span>
+<span class="post-series">{{ s_info.title }} &middot; Part&nbsp;{{ s_index }}</span>
 
     {%- when "meta" -%}
 <span class="series-part">Part {{ s_index }} of {{ s_parts.size }} in <a href="{{ s_link }}">{{ s_info.title }}</a></span>

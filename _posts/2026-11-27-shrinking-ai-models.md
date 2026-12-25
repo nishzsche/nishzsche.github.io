@@ -8,6 +8,8 @@ description: "I squeezed three trained AI models down to 8, 4, 3 and 2 bits. The
 image: /public/images/shrinking-ai-models/social-card.png
 image_alt: "I shrank AI models. It saved memory, not time. Memory at peak and time per answer, full size against 4 bits (HQQ on GemLite) on a tuned GPU: Kev-4B 8.9 to 3.8 GB and 93 to 83 ms, Kev-0.8B 1.7 to 1.0 GB and 20 to 24 ms, Qwen3.5-4B 8.7 to 3.6 GB and 78 to 85 ms."
 toc: true
+guess: "4-bit NF4 would be faster than full size"
+guess_result: "Slower for all three, by 18 to 40% on the tuned setup"
 icon: /public/drawings/20261009-163715.jpg
 icon_caption: "Inktober #9, Ram: the memory everyone bows to. Shrinking a model asks for less of it."
 ---

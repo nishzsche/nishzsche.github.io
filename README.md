@@ -47,6 +47,7 @@ bundle exec jekyll serve --drafts
 My sketchbook (Inktober 2026, plus `home.jpg`, the park sketch held up in the park) shows up as cards, each a page pasted on slightly askew:
 - **Beside each post's title:** a drawing chosen for that post, with a line tying it to the post. In the post's front matter: `icon: /public/drawings/<id>.jpg` and `icon_caption: "Inktober #N, Prompt: ..."`. The same drawing is the post's thumbnail on the home page.
 - **At the top of About:** the park sketch (`drawing:` in its front matter; any `layout: page` page can set one).
+- **On the home page:** the park sketch again, large, beside the headline, and a row of six pages at the foot (`picks` in `index.html`).
 - **On the 404 page:** The Scream.
 - **In the slideshow at the end of About:** every Inktober drawing.
 

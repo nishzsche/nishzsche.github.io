@@ -5,7 +5,7 @@
 
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="container">
+    <div class="container{% if page.wide %} container-wide{% endif %}">
 
       <nav class="site-nav" aria-label="Site">
         <a class="site-title" href="{{ site.baseurl }}/">{{ site.title }}</a>
@@ -26,6 +26,8 @@
 
       <footer class="site-footer">
         &copy; {{ site.time | date: '%Y' }} {{ site.author.name }}
+        {% if site.author.linkedin %}&middot; <a href="{{ site.author.linkedin }}">LinkedIn</a>{% endif %}
+        &middot; <a href="https://github.com/nishzsche">GitHub</a>
         &middot; <a href="{{ site.author.url }}">@nishzsche</a>
         &middot; <a href="{{ site.baseurl }}/atom.xml">Feed</a>
       </footer>
