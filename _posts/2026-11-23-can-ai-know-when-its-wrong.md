@@ -4,6 +4,7 @@ title: "I asked AI how risky customers were. Most guessed too high."
 date: 2026-11-23 15:00:00 +0530
 tags: [probability, deep-learning, experiment]
 series: can-ai-know-when-its-wrong
+question: "When AI says 30% likely, does it mean 30%?"
 description: "I asked Jev and 7 other models how likely 2,000 real credit-card customers were to default, then checked whether their percentages came true."
 image: /public/images/can-ai-know-when-its-wrong/social-card.png
 image_alt: "Chart: Jev said 48% of these customers would default, and 22% did. A trained scorecard stays close to the honest diagonal."

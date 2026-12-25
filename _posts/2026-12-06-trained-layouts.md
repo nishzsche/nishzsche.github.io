@@ -4,6 +4,7 @@ title: "Training steadied the answers, but decisions still flipped"
 date: 2026-12-06 14:30:00 +0530
 tags: [deep-learning, mlops, experiment]
 series: can-ai-know-when-its-wrong
+question: "Does training fix that?"
 description: "AI models trained on 20,000 customers read the same numbers in five new layouts. Training steadied each customer's number. It didn't stop a new layout from flipping lending decisions."
 image: /public/images/trained-layouts/social-card.png
 image_alt: "Training steadied the answers, but decisions still flipped. Averaged over five layouts, four AI models answering cold and after training on 20,000 customers: each customer's answer moved Kev-4B 8.9 points cold and 2.1 trained, Kev-0.8B 4.3 and 2.7, Qwen3.5-4B 6.4 and 1.7, Laya 16.2 and 10.0; lending decisions flipped per 100 customers, Kev-4B 23 and 5, Kev-0.8B 6 and 5, Qwen3.5-4B 10 and 5, Laya 39 and 34."

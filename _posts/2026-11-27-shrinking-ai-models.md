@@ -4,6 +4,7 @@ title: "I shrank AI models. It saved memory, not time."
 date: 2026-11-27 00:55:00 +0530
 tags: [deep-learning, mlops, experiment]
 series: can-ai-know-when-its-wrong
+question: "Does a smaller, cheaper model stay honest?"
 description: "I squeezed three trained AI models down to 8, 4, 3 and 2 bits. Their percentages held up to 4 bits. Shrinking saved memory, but rarely time."
 image: /public/images/shrinking-ai-models/social-card.png
 image_alt: "I shrank AI models. It saved memory, not time. Memory at peak and time per answer, full size against 4 bits (HQQ on GemLite) on a tuned GPU: Kev-4B 8.9 to 3.8 GB and 93 to 83 ms, Kev-0.8B 1.7 to 1.0 GB and 20 to 24 ms, Qwen3.5-4B 8.7 to 3.6 GB and 78 to 85 ms."
