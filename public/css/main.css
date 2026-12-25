@@ -538,26 +538,32 @@ td small { white-space: nowrap; }
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  grid-template-columns: repeat(20, minmax(0, 1fr));   /* the headline and the drawing share the middle columns */
   align-items: center;
-  gap: 2rem 2.5rem;
   position: relative;
   padding: 1.25rem 0 0;   /* the drawing stands on the purple band */
 }
+
+/* The words stand in front of the drawing, and the pointer passes through them to the dots */
+.hero-text { grid-area: 1 / 1 / 2 / 12; position: relative; z-index: 1; pointer-events: none; }
+.hero-title { position: relative; z-index: 1; pointer-events: none; }
+.hero-links a { pointer-events: auto; }
 
 .hero-name { margin: 0 0 0.75rem; font-weight: 600; color: var(--accent); }
 
 .hero h1 {
   margin: 0 0 1.25rem;
-  font-size: clamp(2.15rem, 1rem + 3.2vw, 3.4rem);
+  font-size: clamp(2.15rem, 1rem + 4.2vw, 4.4rem);
   line-height: 1.04;
   letter-spacing: -0.03em;
   text-wrap: balance;
+  -webkit-text-stroke: 6px var(--bg);   /* a thin edge of paper keeps the letters clear of the dots */
+  paint-order: stroke fill;
 }
 
-.hero-intro { max-width: 33rem; margin: 0 0 1.75rem; line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
+.hero-intro { max-width: 21.5rem; margin: 0 0 1.75rem; line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
 
-.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin: 0; }
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 0; }
 .hero-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 .hero-links .button {
@@ -570,10 +576,10 @@ td small { white-space: nowrap; }
 .hero-links .button:hover { background: var(--band-hover); text-decoration: none; }
 
 /* The sketch in dots (public/js/dots.js). Without the script there is nothing to show. */
-.dots { visibility: hidden; align-self: end; margin: 0; }
+.dots { grid-area: 1 / 8 / 2 / -1; visibility: hidden; align-self: end; margin: 0; }
 .dots.ready { visibility: visible; }
 @media (scripting: none) { .dots { display: none; } }
-.dots canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: pan-y; cursor: pointer; }
+.dots canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: pan-y; cursor: pointer; mask-image: linear-gradient(to var(--fade, right), transparent, #000 28%); }
 
 .dots figcaption {
   position: absolute;   /* on the band, under the drawing */
@@ -618,9 +624,8 @@ td small { white-space: nowrap; }
 
 .experiments {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3rem 2.25rem;
-  margin: 2.25rem 0 0;
+  gap: 2.25rem;
+  margin: 2.5rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -629,16 +634,17 @@ td small { white-space: nowrap; }
 .series-head h3 { margin: 0 0 0.6rem; font-size: clamp(1.9rem, 1.3rem + 2vw, 2.8rem); line-height: 1.08; }
 .series-head p { max-width: 38rem; margin: 0; line-height: 1.55; color: var(--band-muted); }
 
-.experiments li { position: relative; margin: 0; }
+/* A row each: the drawing small at the side, and the title the largest thing in it */
+.experiments li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 2rem; align-items: center; position: relative; margin: 0; }
 .experiments .part { margin: 0 0 0.2rem; font-weight: 600; color: var(--band-text); }
 .experiments .question { margin: 0 0 0.45rem; font-size: 1rem; }
 
 .art {
-  --edge: 7px;
+  --edge: 5px;
   display: block;
   position: relative;
   aspect-ratio: 3 / 2;
-  margin: 0 0 1.1rem;
+  margin: 0;
   padding: var(--edge);
   background: var(--card);
   box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.55);
@@ -653,7 +659,7 @@ td small { white-space: nowrap; }
 /* The round window onto the real colours. reveal.js sets --x and --y, from the frame's corner */
 @property --lens { syntax: '<length>'; inherits: true; initial-value: 0px; }
 .art { --lens: 0px; transition: transform 0.2s ease, --lens 0.25s ease; }
-.art.open { --lens: 64px; }
+.art.open { --lens: 36px; }
 
 .art .art-real {
   position: absolute;
@@ -672,18 +678,9 @@ td small { white-space: nowrap; }
   background: radial-gradient(circle at calc(var(--x) - var(--edge)) calc(var(--y) - var(--edge)),
     transparent calc(var(--lens) - 2px), var(--card) calc(var(--lens) - 1.5px) var(--lens), transparent calc(var(--lens) + 0.5px));
 }
-.experiments h4 { margin: 0 0 0.4rem; font-size: 1.2rem; line-height: 1.25; text-wrap: balance; }
+.experiments h4 { margin: 0; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.12; text-wrap: balance; }
 .experiments h4 a::after { content: ''; position: absolute; inset: 0; }   /* the whole card is the link */
 .experiments p { margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--band-muted); }
-
-/* The newest is the lead, with the next two stacked beside it */
-@media (min-width: 861px) {
-  ol.experiments li:first-child { display: flex; flex-direction: column; grid-area: 1 / 1 / 3 / 3; }
-  ol.experiments li:first-child .art { flex: 1; aspect-ratio: auto; }
-  ol.experiments li:first-child .art.open { --lens: 110px; }
-  ol.experiments li:first-child h4 { max-width: 32rem; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.12; }
-  ol.experiments li:first-child h4 + p { max-width: 36rem; font-size: 1rem; }
-}
 
 .home-section { padding: 5.5rem 0 0; }
 
@@ -738,28 +735,30 @@ td small { white-space: nowrap; }
 
 .sketches p { max-width: 32rem; }
 
-/* Between phones and full width, the headline runs across the page and the drawing starts level with
-   the introduction */
-@media (min-width: 721px) and (max-width: 1080px) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; gap: 1.5rem 2.5rem; padding-top: 2rem; }
+/* Between phones and full width, the headline runs across the page and the drawing rises behind it */
+@media (min-width: 721px) and (max-width: 1180px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; gap: 1.5rem 2rem; padding-top: 2rem; }
   .hero-text { display: contents; }
   .hero-title { grid-column: 1 / -1; }
   .hero h1 { margin: 0; font-size: clamp(2.6rem, 5.6vw, 3.6rem); }
+  .dots { grid-area: 2 / 2; --fade: bottom right; margin-top: -30%; }
   .hero-links { display: grid; grid-template-columns: max-content max-content; }
   .hero-links .button { grid-column: 1 / -1; justify-self: start; }
 }
 
 @media (max-width: 860px) {
-  .experiments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work li { grid-template-columns: 6.5rem minmax(0, 1fr); }
   .work p { grid-column: 2; }
 }
 
 @media (max-width: 720px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 1.75rem; }
-  .dots { width: min(100%, 30rem); margin: 0 auto; }
-  .dots figcaption { position: static; margin: 0 0 0.75rem; color: var(--text-muted); }
-  .dots.ready { display: flex; flex-direction: column-reverse; }
+  .hero-text { display: contents; }
+  .hero h1 { margin: 0; }
+  .hero-about { grid-row: 3; padding: 1.25rem 0 2rem; }
+  .hero-intro { max-width: 33rem; }
+  .dots { grid-area: 2 / 1; width: min(100%, 30rem); --fade: bottom; margin: -3rem auto 0; }
+  .dots figcaption { position: static; margin: 0.75rem 0 0; color: var(--text-muted); }
   .band, .home-section { padding-top: 3rem; }
   .band { padding-bottom: 3rem; }
   .next-section h2, .next-head p { max-width: none; }
@@ -767,13 +766,12 @@ td small { white-space: nowrap; }
   .next-section, .sketches { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Phones: each experiment is a row, with its drawing small beside it */
+/* Phones: smaller drawings, level with the first line */
 @media (max-width: 560px) {
-  .experiments { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-  .experiments li { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 1rem; align-content: start; }
-  .art { --edge: 4px; align-self: start; aspect-ratio: 1; margin: 0.2rem 0 0; }
+  .experiments { gap: 1.75rem; }
+  .experiments li { grid-template-columns: 72px minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+  .art { --edge: 4px; align-self: start; aspect-ratio: 1; margin: 0.3rem 0 0; }
   .art.open { --lens: 28px; }
-  .experiments h4 { font-size: 1.1rem; }
   .hero-links { column-gap: 1rem; }
   .hero-links .button { padding: 0 0.9rem; }
   .work li { grid-template-columns: minmax(0, 1fr); }

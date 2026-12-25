@@ -1,14 +1,14 @@
 {% comment %}
   One experiment on the home page: its drawing, the question it asks and its title.
-  post, and for a series: part (its number), first (the lead, with its description) and newest.
+  post, and for a series: part (its number), first and newest.
 {% endcomment %}
 {% assign e_icon = include.post.icon %}
 {% if e_icon %}{% assign e_thumb = e_icon | replace: '/drawings/', '/drawings/thumbs/' | relative_url %}
 {% comment %} The title link names the post, so the drawing is decorative {% endcomment %}
-<span class="art"><img src="{{ e_thumb }}" srcset="{{ e_thumb }} 400w, {{ e_icon | relative_url }} 1024w" sizes="(max-width: 560px) 88px, (max-width: 860px) 45vw, {% if include.first %}730px{% else %}350px{% endif %}" alt="" width="400" height="400" loading="lazy" decoding="async"></span>{% endif %}
+<span class="art"><img src="{{ e_thumb }}" srcset="{{ e_thumb }} 400w, {{ e_icon | relative_url }} 1024w" sizes="(max-width: 560px) 72px, 152px" alt="" width="400" height="400" loading="lazy" decoding="async"></span>{% endif %}
 <div class="experiment-text">
   {% if include.part %}<p class="part">Part {{ include.part }}{% if include.first %}, start here{% elsif include.newest %}, newest{% endif %}</p>{% endif %}
   {% if include.post.question %}<p class="question">{{ include.post.question }}</p>{% endif %}
   <h4><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h4>
-  {% if include.first or include.post.question == nil %}<p>{{ include.post.description }}</p>{% endif %}
+  {% unless include.post.question %}<p>{{ include.post.description }}</p>{% endunless %}
 </div>
