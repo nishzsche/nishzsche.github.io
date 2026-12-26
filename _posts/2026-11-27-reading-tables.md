@@ -9,6 +9,8 @@ description: "Six AI models read the same 2,000 credit-card customers as a table
 image: /public/images/reading-tables/social-card.png
 image_alt: "Why AI can write code but struggle to read a table. Each AI model's ranking (AUC) of the same 2,000 customers in six layouts of the same numbers: Laya from 0.478 with JSON to 0.716 with sentences, Kev-4B from 0.594 with the original table to 0.729 with JSON, and Qwen3.5-4B, Jev, Kev-0.8B and GPT-6.2 Sol between 0.69 and 0.76."
 toc: true
+guess: "Sentences would move the answers most"
+guess_result: "JSON did: 10.4 points per customer on average, against 6.1 for sentences"
 icon: /public/drawings/20261011-135317.jpg
 icon_caption: "Inktober #10, Mystical: the same stars, joined up into different pictures. Lay out the same numbers differently, and a model sees a different customer."
 updates:

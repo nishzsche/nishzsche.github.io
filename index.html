@@ -5,6 +5,14 @@ body_class: home
 description: "Nishanth Rajamani, machine learning engineer. Experiments on AI models with real data, and the guesses written down first."
 ---
 
+{% comment %} The running score: the outcome cells of every post's "My guess / What happened" table, which
+start with ✓, ✗ or "Half right". Counted as rendered cells, so those marks elsewhere don't add up {% endcomment %}
+{% assign right = 0 %}{% assign half = 0 %}{% assign wrong = 0 %}
+{% for post in site.posts %}
+  {% assign n = post.content | split: "<td>✓" | size | minus: 1 %}{% assign right = right | plus: n %}
+  {% assign n = post.content | split: "<td>Half right" | size | minus: 1 %}{% assign half = half | plus: n %}
+  {% assign n = post.content | split: "<td>✗" | size | minus: 1 %}{% assign wrong = wrong | plus: n %}
+{% endfor %}
 <section class="hero">
   <div class="hero-text">
     <div class="hero-title">
@@ -13,6 +21,7 @@ description: "Nishanth Rajamani, machine learning engineer. Experiments on AI mo
     </div>
     <div class="hero-about">
       <p class="hero-intro">I've spent a decade building them, from credit risk in fintech to insurance triage. Here I write down my guess, run the experiment and publish what happened, right or wrong.</p>
+      <p class="hero-score">{{ right | plus: half | plus: wrong }} guesses so far: {{ right }} right, {{ half }} half right, {{ wrong }} wrong.</p>
       <p class="hero-links">
         <a class="button" href="#experiments">See the experiments</a>
         <a href="{{ site.author.linkedin }}">LinkedIn</a>

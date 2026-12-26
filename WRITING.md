@@ -171,6 +171,12 @@ repo next to the code, then copied to `_posts/` (see README.md). The posts in
 `icon_caption:` (the drawing chosen for it), `description:`, `image:` and `image_alt:` (the
 social card), and `toc: true` for anything long.
 
+**The guess on the home page:** `guess:` is one guess you got wrong, in the words of the post's
+"My guess / What happened" table, and `guess_result:` is what happened. The home page crosses
+the guess out. Leave both keys out if the post made no guesses, or got none wrong. The home
+page also keeps a running score from the published posts' tables, so start every "What
+happened" cell with ✓, ✗ or "Half right".
+
 **After publishing:** a correction or an added caveat gets a note, not a silent edit. Add it
 to the post's front matter and the layout lists it at the end of the post:
 

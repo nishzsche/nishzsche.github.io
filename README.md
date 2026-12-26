@@ -69,6 +69,8 @@ There's no notebook pipeline any more: `notebooks/` keeps two old notebooks for 
 - **Experiments** are grouped by series, in reading order. Each part shows its drawing, the `question:` from its
   front matter and its title. The drawings are tinted
   purple, and the cursor opens a round window onto their real colours (`public/js/reveal.js`).
+- **The running score** counts the outcomes in every post's "My guess / What happened" table. An experiment with
+  `guess:` and `guess_result:` in its front matter shows that guess crossed out (see WRITING.md).
 - **What I want to test next** comes from `_data/next.yml`. Delete a question when its post is published.
 - **Work** comes from `_data/work.yml`.
 
