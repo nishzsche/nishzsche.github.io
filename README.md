@@ -62,6 +62,10 @@ The default link-preview card (`public/site-card.png`, for pages without their o
 
 There's no notebook pipeline any more: `notebooks/` keeps two old notebooks for reference and isn't published.
 
+### Visibility
+
+`uv run scripts/visibility.py` makes a private page of who is reading: visits per day, visits and Listen presses for every post, and where readers came from. It covers the last 30 days; add `--days 7` or `--days 90` for another range. The numbers come from GoatCounter, so it needs a token once: see the top of the script. The page (`_visibility.html`) and the token are git-ignored. `uv run scripts/test_visibility.py` checks the counting.
+
 ### The home page
 
 `index.html` is the portfolio page:

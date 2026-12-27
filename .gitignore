@@ -46,9 +46,14 @@ archive
 
 # Local Python environments
 .venv/
+__pycache__/
 
 # Local Ruby lock file: GitHub Pages ignores it
 Gemfile.lock
 
 # Drawing originals: large phone photos with location data; scripts/drawings.py publishes stripped copies
 _drawings/
+
+# Visibility dashboard: visitor numbers and the GoatCounter token stay on this machine
+_visibility.html
+.goatcounter-token
