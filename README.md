@@ -70,13 +70,15 @@ There's no notebook pipeline any more: `notebooks/` keeps two old notebooks for 
 
 `index.html` is the portfolio page:
 - **The dots** (`public/js/dots.js`) are my sketch of The Scream in dots.
-- **Experiments** are grouped by series, in reading order. Each part shows its drawing, the `question:` from its
-  front matter and its title. The drawings are tinted
+- **The order:** experiments, the AI system, work, what I want to test next, the sketchbook. The latest role under the
+  headline is the first entry in `_data/work.yml`.
+- **Experiments** are grouped by series, in reading order, with the first part large and the others in rows beside it.
+  Each part shows its drawing, the `question:` from its front matter and its title. The drawings are tinted
   purple, and the cursor opens a round window onto their real colours (`public/js/reveal.js`).
 - **The running score** counts the outcomes in every post's "My guess / What happened" table. An experiment with
-  `guess:` and `guess_result:` in its front matter shows that guess crossed out (see WRITING.md).
+  `guess:` and `guess_result:` in its front matter shows that guess crossed out in the large card; the rows say "my guess was wrong" (see WRITING.md).
 - **What I want to test next** comes from `_data/next.yml`. Delete a question when its post is published.
-- **The film** (`#film`) is the 60-second cut of Kural 972, in `public/video/` as a 720 x 1280 copy with its cover picture.
+- **The AI system** (`#film`) is the pipeline that made the 60-second cut of Kural 972. The film is in `public/video/` as a 720 x 1280 copy with its cover picture.
   It is made in the private `kural` repo. The video only loads when someone presses play. The workflow under it follows
   `docs/PIPELINE.md` there: keep the two the same.
 - **Work** comes from `_data/work.yml`.

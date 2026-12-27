@@ -176,6 +176,9 @@ body { margin: 0; padding: 0; }
   color: var(--text-muted);
 }
 
+/* The home page's own sections, where there is room for them */
+@media (max-width: 640px) { .nav-links .wide { display: none; } }
+
 /* Title, three links and the toggle need 322px; a 360px phone has 312 inside the gutters */
 @media (max-width: 400px) {
   .site-title { font-size: 1rem; }
@@ -541,32 +544,28 @@ html:has(> .home),
 
 .hero {
   display: grid;
-  grid-template-columns: repeat(20, minmax(0, 1fr));   /* the headline and the drawing share the middle columns */
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
+  gap: 1.5rem 3rem;
   position: relative;
-  padding: 1.25rem 0 0;   /* the drawing stands on the purple band */
+  padding: 2rem 0 0;   /* the drawing stands on the purple band */
 }
 
-/* The words stand in front of the drawing, and the pointer passes through them to the dots */
-.hero-text { grid-area: 1 / 1 / 2 / 12; position: relative; z-index: 1; pointer-events: none; }
-.hero-title { position: relative; z-index: 1; pointer-events: none; }
-.hero-links a { pointer-events: auto; }
+.hero-text { padding-bottom: 2.5rem; }
 
 .hero-name { margin: 0 0 0.75rem; font-weight: 600; color: var(--accent); }
 
 .hero h1 {
   margin: 0 0 1.25rem;
-  font-size: clamp(2.15rem, 1rem + 4.2vw, 4.4rem);
+  font-size: clamp(2.15rem, 1rem + 3.4vw, 3.7rem);
   line-height: 1.04;
   letter-spacing: -0.03em;
   text-wrap: balance;
-  -webkit-text-stroke: 6px var(--bg);   /* a thin edge of paper keeps the letters clear of the dots */
-  paint-order: stroke fill;
 }
 
-.hero-intro { max-width: 21.5rem; margin: 0 0 1.75rem; line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
+.hero-intro { max-width: 33rem; margin: 0 0 1rem; line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
 
-.hero-score { max-width: 21.5rem; margin: -0.75rem 0 1.75rem; font-weight: 600; line-height: 1.6; text-wrap: pretty; }
+.hero-role { max-width: 33rem; margin: 0 0 1.75rem; font-weight: 600; line-height: 1.6; text-wrap: pretty; }
 
 .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 0; }
 .hero-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
@@ -579,12 +578,14 @@ html:has(> .home),
 }
 
 .hero-links .button:hover { background: var(--band-hover); text-decoration: none; }
+.hero-links .button-quiet { background: none; border: 1px solid var(--accent); color: var(--accent); }
+.hero-links .button-quiet:hover { background: var(--accent-soft); }
 
 /* The sketch in dots (public/js/dots.js). Without the script there is nothing to show. */
-.dots { grid-area: 1 / 8 / 2 / -1; visibility: hidden; align-self: end; margin: 0; }
+.dots { visibility: hidden; align-self: end; margin: 0; }
 .dots.ready { visibility: visible; }
 @media (scripting: none) { .dots { display: none; } }
-.dots canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: pan-y; cursor: pointer; mask-image: linear-gradient(to var(--fade, right), transparent, #000 28%); }
+.dots canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: pan-y; cursor: pointer; }
 
 .dots figcaption {
   position: absolute;   /* on the band, under the drawing */
@@ -600,7 +601,7 @@ html:has(> .home),
 /* The experiments, on ice-cream-truck purple from edge to edge */
 .band {
   margin: 0 calc(50% - 50vw);
-  padding: 4.5rem 0 5rem;
+  padding: 3rem 0 2.5rem;
   background: var(--band);
   color: var(--band-text);
 }
@@ -611,8 +612,10 @@ html:has(> .home),
 
 .home h2 { margin: 0 0 0.75rem; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.12; }
 
-.section-head p { max-width: 36rem; margin: 0 0 0.5rem; line-height: 1.55; color: var(--band-muted); }
-.section-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+/* A section's small first line, above its large title */
+.home .kicker { margin: 0 0 0.75rem; font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.5; }
+.band .kicker { color: var(--band-muted); }
+.section-links { margin: 1rem 0 0; }
 .band .section-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--band-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 
 /* The experiments' drawings in one purple ink (the filter is in index.html). The ice-cream truck
@@ -635,12 +638,34 @@ html:has(> .home),
   list-style: none;
 }
 
-.series { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid color-mix(in srgb, var(--band-text) 25%, transparent); }
+.series + .series { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+.band { --rule: color-mix(in srgb, var(--band-text) 25%, transparent); }
+.series-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 3rem; }
+.series-head > div { flex: 1 1 24rem; }
 .series-head h3 { margin: 0 0 0.6rem; font-size: clamp(1.9rem, 1.3rem + 2vw, 2.8rem); line-height: 1.08; }
 .series-head p { max-width: 38rem; margin: 0; line-height: 1.55; color: var(--band-muted); }
 
 /* A row each: the drawing small at the side, and the title the largest thing in it */
 .experiments li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 2rem; align-items: center; position: relative; margin: 0; }
+/* The first part of a series large at the side, the others in rows beside it (--parts is set in index.html) */
+@media (min-width: 721px) {
+  .with-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 0 3.5rem; margin-top: 2rem; }
+  .with-lead li { grid-column: 2; grid-template-columns: 6.75rem minmax(0, 1fr); column-gap: 1.25rem; padding: 0.8rem 0; border-top: 1px solid var(--rule); }
+  .with-lead li:first-child { grid-column: 1; grid-row: 1 / span var(--parts); }
+}
+.with-lead li:first-child { display: block; align-self: start; padding: 0; border: 0; }
+.with-lead li:first-child .art { --edge: 7px; aspect-ratio: 4 / 3; margin: 0 0 1.25rem; }
+.with-lead li:first-child h4 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem); }
+.with-lead li h4 { font-size: 1.17rem; line-height: 1.2; }
+.with-lead li .question { margin-bottom: 0.25rem; font-size: var(--fs-small); }
+.with-lead li .part { margin-bottom: 0; }
+
+/* The running score, counted from the posts */
+.score { display: flex; gap: 1.75rem; margin: 0; }
+.score div { display: flex; flex-direction: column-reverse; }
+.score dt { font-size: var(--fs-small); line-height: 1.4; color: var(--band-muted); }
+.score dd { margin: 0; font-family: var(--font-head); font-size: 2.6rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+
 .experiments .part { margin: 0 0 0.2rem; font-weight: 600; color: var(--band-text); }
 .experiments .question { margin: 0 0 0.45rem; font-size: 1rem; }
 
@@ -712,32 +737,32 @@ html:has(> .home),
   .guess s { background: none; text-decoration: line-through; }
 }
 
-.home-section { padding: 5.5rem 0 0; }
+.home-section { padding: 3.75rem 0 0; }
 
 /* Open questions (_data/next.yml) */
-.next-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 0 2.25rem; }
-.next-section h2 { max-width: 14rem; }
-.next-head p { max-width: 18rem; margin: 0; line-height: 1.55; color: var(--text-muted); }
-.next { margin: 0; padding: 0; list-style: none; }
+.next-head p { margin: 0; line-height: 1.55; color: var(--text-muted); }
+.next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.next li { margin: 0; padding: 1rem 0 0; border-top: 1px solid var(--border); }
+.next h3 { margin: 0 0 0.4rem; font-size: 1.25rem; line-height: 1.2; text-wrap: balance; }
+.next p { margin: 0; line-height: 1.5; color: var(--text-muted); }
 
-.next li { margin: 0; padding: 0 0 1.75rem; }
-.next li + li { padding-top: 1.5rem; border-top: 1px solid var(--border); }
-.next li:last-child { padding-bottom: 0; }
-.next h3 { margin: 0 0 0.4rem; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); line-height: 1.18; text-wrap: balance; }
-.next p { margin: 0; line-height: 1.55; color: var(--text-muted); }
-
-/* The Kural film: a tall video beside its story */
-.film-section { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); align-items: center; gap: 2rem 4rem; }
+/* The AI system (#film): on the band's own purple, thinned, so it reads as part of the experiments */
+.system { margin: 0 calc(50% - 50vw); padding: 3rem 0; background: var(--accent-soft); }
+.system .kicker { color: var(--accent); }
+.system-top { display: grid; grid-template-columns: minmax(0, 1fr) 14.5rem; align-items: start; gap: 2rem 4rem; }
+.system-top p { max-width: 38rem; }
+.system h2 { text-wrap: balance; }
+.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2.25rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.points li { margin: 0; }
+.points h3 { margin: 0 0 0.2rem; font-size: 1.1rem; line-height: 1.3; }
+.points p { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--text-muted); }
 .film { margin: 0; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: var(--band); }
-.film figcaption { margin: 0.75rem 0 0; font-size: var(--fs-small); color: var(--text-muted); }
-.film-section p { max-width: 34rem; }
-.film-kural { margin: 1.5rem 0 0; font-size: var(--fs-small); line-height: 1.6; color: var(--text-muted); }
-.film-kural span { display: block; color: var(--text); }
+.film figcaption { margin: 0.6rem 0 0; font-size: var(--fs-small); line-height: 1.45; color: var(--text-muted); }
 
 /* Its workflow: seven steps on a line, with the way back underneath. A plain list on small screens */
-.flow { grid-column: 1 / -1; margin: 1.5rem 0 0; }
-.flow h3 { margin: 0 0 1.5rem; }
+.flow { margin: 2rem 0 0; }
+.flow h3 { margin: 0 0 1.25rem; }
 .flow ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .flow li { --dot: var(--text-subtle); position: relative; margin: 0; padding: 1.5rem 1rem 0 0; }
 .flow .added { --dot: var(--accent); }
@@ -746,15 +771,14 @@ html:has(> .home),
 .flow h4 { margin: 0 0 0.25rem; font-size: 1.05rem; line-height: 1.3; }
 .flow .added h4 { color: var(--accent); }
 .flow li p { margin: 0; font-size: var(--fs-small); line-height: 1.45; color: var(--text-muted); }
-.flow li .gate { margin-top: 0.4rem; font-weight: 600; color: var(--text); }
 .flow li:not(:first-child) h4::before { content: ""; position: absolute; top: 1.5px; left: -12px; border: 4px solid transparent; border-left: 7px solid var(--text-subtle); border-right: 0; }
-.flow .back { position: relative; max-width: none; margin: 1.25rem calc(100% / 7 - 6px) 0 calc(200% / 7 + 5px); padding: 0.5rem 1rem; border: 1px solid var(--text-subtle); border-top: 0; font-size: var(--fs-small); line-height: 1.45; text-align: center; }
+.flow .back { position: relative; max-width: none; margin: 1rem calc(100% / 7 - 6px) 0 calc(200% / 7 + 5px); padding: 0.35rem 1rem; border: 1px solid var(--text-subtle); border-top: 0; font-size: var(--fs-small); line-height: 1.45; text-align: center; }
 .back::before { content: ""; position: absolute; top: -7px; left: -4.5px; border: 4px solid transparent; border-bottom: 7px solid var(--text-subtle); border-top: 0; }
-.flow figcaption { margin: 1.25rem 0 0; font-size: var(--fs-small); color: var(--text-muted); }
+.flow figcaption { margin: 1rem 0 0; font-size: var(--fs-small); color: var(--text-muted); }
 
 @media (max-width: 900px) {
   .flow ol { grid-template-columns: minmax(0, 1fr); }
-  .flow li { padding: 0 0 1.5rem 1.75rem; }
+  .flow li { padding: 0 0 1rem 1.75rem; }
   .flow li::before { top: 0.45rem; }
   .flow li:not(:last-child)::after { top: calc(0.45rem + 17px); right: auto; bottom: calc(-0.45rem + 13px); left: 5px; width: 1px; height: auto; }
   .flow li:not(:first-child) h4::before { top: calc(0.45rem - 12px); left: 1.5px; border: 4px solid transparent; border-top: 7px solid var(--text-subtle); border-bottom: 0; }
@@ -801,18 +825,6 @@ html:has(> .home),
 
 .sketches p { max-width: 32rem; }
 
-/* Between phones and full width, the headline runs across the page and the drawing rises behind it */
-@media (min-width: 721px) and (max-width: 1180px) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; gap: 1.5rem 2rem; padding-top: 2rem; }
-  .hero-text { display: contents; }
-  .hero-title { grid-column: 1 / -1; }
-  .hero-about { padding-bottom: 2rem; }
-  .hero h1 { margin: 0; font-size: clamp(2.6rem, 5.6vw, 3.6rem); }
-  .dots { grid-area: 2 / 2; --fade: bottom right; margin-top: -30%; }
-  .hero-links { display: grid; grid-template-columns: max-content max-content; }
-  .hero-links .button { grid-column: 1 / -1; justify-self: start; }
-}
-
 @media (max-width: 860px) {
   .work li { grid-template-columns: 6.5rem minmax(0, 1fr); }
   .work p { grid-column: 2; }
@@ -820,19 +832,14 @@ html:has(> .home),
 
 @media (max-width: 720px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 1.75rem; }
-  .hero-text { display: contents; }
-  .hero h1 { margin: 0; }
-  .hero-about { grid-row: 3; padding: 1.25rem 0 2rem; }
-  .hero-intro,
-  .hero-score { max-width: 33rem; }
-  .dots { grid-area: 2 / 1; width: min(100%, 30rem); --fade: bottom; margin: -3rem auto 0; }
+  .hero-text { padding-bottom: 0; }
+  .dots { width: min(100%, 26rem); margin: 0 auto 1.5rem; }
   .dots figcaption { position: static; margin: 0.75rem 0 0; color: var(--text-muted); }
   .band, .home-section { padding-top: 3rem; }
-  .band { padding-bottom: 3rem; }
-  .next-section h2, .next-head p { max-width: none; }
-  .next-head { margin-bottom: 1.75rem; }
-  .next-section, .film-section, .sketches { grid-template-columns: minmax(0, 1fr); }
-  .film { max-width: 17rem; }
+  .band, .system { padding-bottom: 3rem; }
+  .system { padding-top: 3rem; }
+  .system-top, .sketches { grid-template-columns: minmax(0, 1fr); }
+  .film { max-width: 14.5rem; }
 }
 
 /* Phones: smaller drawings, level with the first line */
@@ -847,6 +854,7 @@ html:has(> .home),
   .hero-links .button { padding: 0 0.9rem; }
   .work li { grid-template-columns: minmax(0, 1fr); }
   .work p { grid-column: 1; }
+  .points, .next { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
