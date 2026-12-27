@@ -1,6 +1,7 @@
 /*
  * The home page's picture: my sketch of The Scream (Inktober #7, Panic) in dots. They gather when the
- * page opens, make way for the pointer, jump when poked, and settle back.
+ * page opens, make way for the pointer, jump when poked, and settle back. As the page scrolls
+ * past they fall into a heap on the purple band, and on the way back up they climb back into place.
  * DOTS holds two versions of the sketch, in base64. On paper the dots are the ink. In the dark theme
  * they are the light on the face and hands, so it doesn't look like a negative. Each dot is four
  * bytes: x and y (12 bits each, 0 to 4095 across the square), then one bit for purple (the phone and
@@ -21,10 +22,15 @@
   var bytes = { light: atob(DOTS.light), dark: atob(DOTS.dark) };
   var dots = [];
   for (var i = 0; i < bytes.light.length / 4; i++) {
-    dots.push({ x: 0, y: 0, r: 0, vx: 0, vy: 0, tx: 0, ty: 0, tr: 0, purple: false });
+    dots.push({
+      x: 0, y: 0, r: 0, vx: 0, vy: 0, tx: 0, ty: 0, tr: 0, purple: false,
+      wait: Math.random() * 0.55,           // how far into the scroll it lets go
+      slip: (Math.random() - 0.5) * 0.12,   // sideways on the way down, in picture widths
+      drop: 1 - Math.random() * 0.16        // how much of the way down it goes: the rest is the heap's height
+    });
   }
 
-  var size = 0, ratio = 1, frame = 0, pointer = null, ink, purple;
+  var size = 0, ratio = 1, frame = 0, scrolled = 0, pointer = null, ink, purple;
 
   // Where each dot belongs, and the colours, in the current theme
   function aim() {
@@ -42,8 +48,20 @@
     });
   }
 
+  // How much of its fall a dot has done, from 0 to 1. Squared, so it speeds up as it drops
+  function fallen(d) {
+    var done = Math.min(1, Math.max(0, (scrolled - d.wait) / 0.45));
+    return done * done;
+  }
+
   function place() {
-    dots.forEach(function (d) { d.x = d.tx; d.y = d.ty; d.r = d.tr; d.vx = d.vy = 0; });
+    dots.forEach(function (d) {
+      var fall = fallen(d);
+      d.x = d.tx + d.slip * size * fall;
+      d.y = d.ty + (size - d.ty) * d.drop * fall;
+      d.r = d.tr;
+      d.vx = d.vy = 0;
+    });
   }
 
   function draw() {
@@ -67,8 +85,11 @@
     var moving = false;
     var reach = size * 0.12;
     dots.forEach(function (d) {
-      d.vx = (d.vx + (d.tx - d.x) * 0.05) * 0.8;
-      d.vy = (d.vy + (d.ty - d.y) * 0.05) * 0.8;
+      var fall = fallen(d);
+      var toX = d.tx + d.slip * size * fall - d.x;
+      var toY = d.ty + (size - d.ty) * d.drop * fall - d.y;
+      d.vx = (d.vx + toX * 0.05) * 0.8;
+      d.vy = (d.vy + toY * 0.05) * 0.8;
       if (pointer) {
         var dx = d.x - pointer.x, dy = d.y - pointer.y;
         var far = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -81,7 +102,7 @@
       d.x += d.vx;
       d.y += d.vy;
       d.r += (d.tr - d.r) * 0.12;
-      if (Math.abs(d.vx) + Math.abs(d.vy) + Math.abs(d.tx - d.x) + Math.abs(d.ty - d.y) > 0.1) moving = true;
+      if (Math.abs(d.vx) + Math.abs(d.vy) + Math.abs(toX) + Math.abs(toY) > 0.1) moving = true;
     });
     draw();
     frame = moving ? requestAnimationFrame(tick) : 0;
@@ -90,6 +111,17 @@
   function start() {
     if (still.matches) { place(); draw(); }
     else if (!frame) frame = requestAnimationFrame(tick);
+  }
+
+  // How far the picture has scrolled past: 0 is the whole drawing, 1 is all of it in the heap. It starts
+  // once the picture is near the top of the screen, and never before the page has scrolled
+  function scroll() {
+    var top = canvas.getBoundingClientRect().top;
+    var from = Math.min(top + window.scrollY, window.innerHeight / 4);
+    var now = still.matches ? 0 : Math.min(1, Math.max(0, (from - top) / size));
+    if (now === scrolled) return;
+    scrolled = now;
+    start();
   }
 
   // A poke: everything within a third of the picture jumps away
@@ -129,6 +161,8 @@
   canvas.addEventListener('pointermove', follow);
   ['pointerleave', 'pointercancel'].forEach(function (name) { canvas.addEventListener(name, leave); });
 
+  window.addEventListener('scroll', scroll, { passive: true });
+
   // The theme toggle changes data-theme on <html>: move to that theme's sketch, in its colour
   new MutationObserver(function () { aim(); start(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -141,6 +175,7 @@
       d.r = 0;
     });
     start();
+    scroll();
   }
   new ResizeObserver(resize).observe(canvas);
   figure.classList.add('ready');

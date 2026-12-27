@@ -164,10 +164,13 @@ def main() -> None:
     code = re.search(r"^goatcounter_code:\s*(\S+)", config, re.M)[1]
     host = re.search(r"^url:\s*https://(\S+)", config, re.M)[1]
 
+    # The file may hold the token alone or a NAME=token line.
+    token = TOKEN.read_text(encoding="utf-8-sig").strip().rpartition("=")[2].strip("\"' ")
+
     def get(page: str, start: str) -> dict:
         request = urllib.request.Request(
             f"https://{code}.goatcounter.com/api/v0/stats/{page}?limit=100&start={start}&end={end}",
-            headers={"Authorization": f"Bearer {TOKEN.read_text(encoding='utf-8-sig').strip()}"},
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
         )
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
