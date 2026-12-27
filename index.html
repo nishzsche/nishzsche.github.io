@@ -21,9 +21,10 @@ start with ✓, ✗ or "Half right". Counted as rendered cells, so those marks e
     </div>
     <div class="hero-about">
       <p class="hero-intro">I've spent a decade building them, from credit risk in fintech to insurance triage. Here I write down my guess, run the experiment and publish what happened, right or wrong.</p>
-      <p class="hero-score">{{ right | plus: half | plus: wrong }} guesses so far: {{ right }} right, {{ half }} half right, {{ wrong }} wrong.</p>
+      {% assign latest = site.data.work.first %}<p class="hero-role">Latest role: {{ latest.role }}, {{ latest.place }}.</p>
       <p class="hero-links">
         <a class="button" href="#experiments">See the experiments</a>
+        <a class="button button-quiet" href="#work">See my work</a>
         <a href="{{ site.author.linkedin }}">LinkedIn</a>
         <a href="https://github.com/nishzsche">GitHub</a>
       </p>
@@ -51,11 +52,7 @@ from ink to paper. Used by the CSS as url(#purple-ink); the files themselves kee
 
 <section class="band" id="experiments">
   <div class="band-inner">
-    <header class="section-head">
-      <h2>Experiments</h2>
-      <p>Each one starts with a question and a guess. The code and data are public, so you can check me.</p>
-      <p class="section-links"><a href="{{ '/archive/' | relative_url }}">All posts by series and topic</a></p>
-    </header>
+    <h2 class="kicker">Experiments</h2>
 
     {% comment %} One group per series (_data/series.yml), its parts in reading order. Each part shows the
     `question:` in its front matter, then its title, which is the answer {% endcomment %}
@@ -64,10 +61,17 @@ from ink to paper. Used by the CSS as url(#purple-ink); the files themselves kee
     {% if parts.size > 0 %}
     <section class="series">
       <header class="series-head">
-        <h3>{{ series[1].title }}</h3>
-        <p>{{ series[1].story | default: series[1].description }}</p>
+        <div>
+          <h3>{{ series[1].title }}</h3>
+          <p>{{ series[1].story | default: series[1].description }} The code and data are public, so you can check me.</p>
+        </div>
+        {% if forloop.first %}<dl class="score">
+          <div><dt>guesses right</dt><dd>{{ right }}</dd></div>
+          <div><dt>half right</dt><dd>{{ half }}</dd></div>
+          <div><dt>wrong</dt><dd>{{ wrong }}</dd></div>
+        </dl>{% endif %}
       </header>
-      <ol class="experiments">
+      <ol class="experiments with-lead" style="--parts: {{ parts.size }}">
         {% for post in parts %}
         <li>
           {% include experiment.html post=post part=forloop.index first=forloop.first newest=forloop.last %}
@@ -93,7 +97,60 @@ from ink to paper. Used by the CSS as url(#purple-ink); the files themselves kee
       </ul>
     </section>
     {% endif %}
+    <p class="section-links"><a href="{{ '/archive/' | relative_url }}">All posts by series and topic</a></p>
   </div>
+</section>
+
+{% comment %} The Kural film as an AI system: the same question as the experiments, met while building. The steps
+follow docs/PIPELINE.md in the private kural repo {% endcomment %}
+<section class="system" id="film">
+  <div class="band-inner">
+    <div class="system-top">
+      <div>
+        <p class="kicker">The same question, in a system I built</p>
+        <h2>The AI passed every picture. The film was still wrong.</h2>
+        <p>I built an AI production pipeline with Claude Code. Claude agents and five other models turn one Tamil couplet into a finished one-minute film. The AI checked each picture and passed it. Then I noticed people in a boat looking out for a lamp that was drawn behind them. Comparing the pictures with each other found 72 more faults, so that check is now part of the pipeline.</p>
+        <ul class="points">
+          <li><h3>Agents with roles</h3><p>Some write the story. Others try to break it before any picture is paid for.</p></li>
+          <li><h3>My yes at every gate</h3><p>The story, each picture, each clip and the film wait for my approval.</p></li>
+          <li><h3>Checks and test cases</h3><p>Code checks text, timing and sound. 73 past faults are saved to test the next checker.</p></li>
+          <li><h3>A spending limit</h3><p>Every model call is logged, and the pipeline stops at the limit. This one cost $36, over half of it tests and retakes.</p></li>
+        </ul>
+      </div>
+      <figure class="film">
+        <video controls playsinline preload="none" width="720" height="1280" poster="{{ '/public/video/kural-972.jpg' | relative_url }}" src="{{ '/public/video/kural-972.mp4' | relative_url }}" aria-label="A one-minute anime film of Thirukkural 972, in Tamil with Tamil and English subtitles"></video>
+        <figcaption>The result, one minute long, with English subtitles. From Thirukkural 972: all are born alike, and what we do sets us apart.</figcaption>
+      </figure>
+    </div>
+    <figure class="flow">
+      <h3>The workflow</h3>
+      <ol>
+        <li><h4>Story</h4><p>Claude agents write it and test it.</p></li>
+        <li class="added"><h4>Map</h4><p>One plan of the place.</p></li>
+        <li><h4>Pictures</h4><p>Nano Banana 3 paints every scene.</p></li>
+        <li><h4>Clips</h4><p>Wan 3.0 makes them move.</p></li>
+        <li><h4>Sound</h4><p>ElevenLabs speaks. Lyria 4 scores.</p></li>
+        <li><h4>Cut</h4><p>Code joins it and adds the text.</p></li>
+        <li class="added"><h4>Compare</h4><p>Both sides of every cut, side by side.</p></li>
+      </ol>
+      <p class="back">A fault goes back to its own picture or clip</p>
+      <figcaption>I added Map and Compare, the two in purple, after the film went wrong.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="home-section" id="work">
+  <h2>Work</h2>
+  <ul class="work">
+    {% for job in site.data.work %}
+    <li>
+      <span class="work-years">{{ job.years }}</span>
+      <h3>{{ job.place }}<span>{{ job.role }}</span></h3>
+      <p>{{ job.what }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="work-study">Studying for an M.S. in Computer Science at Georgia Tech, online. B.E. in Electrical and Electronics Engineering.</p>
 </section>
 
 {% if site.data.next.size > 0 %}
@@ -112,48 +169,6 @@ from ink to paper. Used by the CSS as url(#purple-ink); the files themselves kee
   </ul>
 </section>
 {% endif %}
-
-<section class="home-section film-section" id="film">
-  <figure class="film">
-    <video controls playsinline preload="none" width="720" height="1280" poster="{{ '/public/video/kural-972.jpg' | relative_url }}" src="{{ '/public/video/kural-972.mp4' | relative_url }}" aria-label="A one-minute anime film of Thirukkural 972, in Tamil with Tamil and English subtitles"></video>
-    <figcaption>One minute, in Tamil with English subtitles. Made with AI.</figcaption>
-  </figure>
-  <div>
-    <h2>Every picture passed its check. The film was still wrong.</h2>
-    <p>I turned a couplet from the Thirukkural, the Tamil classic, into a short anime film. AI models painted the pictures, moved them, and made the voices and music. I built the pipeline around them with Claude Code.</p>
-    <p>Each picture was checked on its own, and passed. Then I noticed people in a boat looking out for a lamp that was drawn behind them. Comparing the pictures with each other turned up 72 more faults. Now every film starts from one map of the place, and both sides of every cut are checked together.</p>
-    <p>It cost $36 in model calls, more than half of it on tests and retakes.</p>
-    <p class="film-kural"><span lang="ta">பிறப்பொக்கும் எல்லா உயிர்க்கும் சிறப்பொவ்வா<br>செய்தொழில் வேற்றுமை யான்.</span>All are born alike. What we do sets us apart. <em>Thirukkural 972</em></p>
-  </div>
-  <figure class="flow">
-    <h3>How a film gets made</h3>
-    <ol>
-      <li><h4>Story</h4><p>Claude agents write it, then try to break it.</p><p class="gate">I approve it</p></li>
-      <li class="added"><h4>Map</h4><p>One plan of the place: where home, the river and each light are.</p></li>
-      <li><h4>Pictures</h4><p>Nano Banana 3 paints every scene.</p><p class="gate">I approve each one</p></li>
-      <li><h4>Clips</h4><p>Wan 3.0 makes them move.</p><p class="gate">I approve each one</p></li>
-      <li><h4>Sound</h4><p>ElevenLabs speaks the lines. Lyria 4 writes the music.</p></li>
-      <li><h4>Cut</h4><p>Code joins it all, adds the text, and checks timing and sound.</p></li>
-      <li class="added"><h4>Compare</h4><p>Both sides of every cut, side by side.</p><p class="gate">I approve the film</p></li>
-    </ol>
-    <p class="back">A fault goes back to its own picture or clip</p>
-    <figcaption>I added Map and Compare, the two in purple, after the film went wrong.</figcaption>
-  </figure>
-</section>
-
-<section class="home-section" id="work">
-  <h2>Work</h2>
-  <ul class="work">
-    {% for job in site.data.work %}
-    <li>
-      <span class="work-years">{{ job.years }}</span>
-      <h3>{{ job.place }}<span>{{ job.role }}</span></h3>
-      <p>{{ job.what }}</p>
-    </li>
-    {% endfor %}
-  </ul>
-  <p class="work-study">Studying for an M.S. in Computer Science at Georgia Tech, online. B.E. in Electrical and Electronics Engineering.</p>
-</section>
 
 <section class="home-section sketches">
   <a class="sketches-photo" href="{{ '/about/' | relative_url }}"><img src="{{ '/public/drawings/home.jpg' | relative_url }}" alt="{{ site.data.drawings.home | escape }}" width="769" height="1024" loading="lazy" decoding="async"></a>
