@@ -69,7 +69,8 @@ There's no notebook pipeline any more: `notebooks/` keeps two old notebooks for 
 ### The home page
 
 `index.html` is the portfolio page:
-- **The dots** (`public/js/dots.js`) are my sketch of The Scream in dots.
+- **The dots** (`public/js/dots.js`) are my sketch of The Scream in dots. They fall into a heap as the page scrolls
+  past and climb back on the way up. With reduced motion on, the drawing stays still.
 - **The order:** experiments, the film crew, work, what I want to test next, the sketchbook. The latest role under the
   headline is the first entry in `_data/work.yml`.
 - **Experiments** are grouped by series, in reading order, with the first part large and the others in rows beside it.
