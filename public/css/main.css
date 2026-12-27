@@ -726,6 +726,42 @@ html:has(> .home),
 .next h3 { margin: 0 0 0.4rem; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); line-height: 1.18; text-wrap: balance; }
 .next p { margin: 0; line-height: 1.55; color: var(--text-muted); }
 
+/* The Kural film: a tall video beside its story */
+.film-section { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); align-items: center; gap: 2rem 4rem; }
+.film { margin: 0; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: var(--band); }
+.film figcaption { margin: 0.75rem 0 0; font-size: var(--fs-small); color: var(--text-muted); }
+.film-section p { max-width: 34rem; }
+.film-kural { margin: 1.5rem 0 0; font-size: var(--fs-small); line-height: 1.6; color: var(--text-muted); }
+.film-kural span { display: block; color: var(--text); }
+
+/* Its workflow: seven steps on a line, with the way back underneath. A plain list on small screens */
+.flow { grid-column: 1 / -1; margin: 1.5rem 0 0; }
+.flow h3 { margin: 0 0 1.5rem; }
+.flow ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.flow li { --dot: var(--text-subtle); position: relative; margin: 0; padding: 1.5rem 1rem 0 0; }
+.flow .added { --dot: var(--accent); }
+.flow li::before { content: ""; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--dot); }
+.flow li:not(:last-child)::after { content: ""; position: absolute; top: 5px; left: 17px; right: 13px; height: 1px; background: var(--text-subtle); }
+.flow h4 { margin: 0 0 0.25rem; font-size: 1.05rem; line-height: 1.3; }
+.flow .added h4 { color: var(--accent); }
+.flow li p { margin: 0; font-size: var(--fs-small); line-height: 1.45; color: var(--text-muted); }
+.flow li .gate { margin-top: 0.4rem; font-weight: 600; color: var(--text); }
+.flow li:not(:first-child) h4::before { content: ""; position: absolute; top: 1.5px; left: -12px; border: 4px solid transparent; border-left: 7px solid var(--text-subtle); border-right: 0; }
+.flow .back { position: relative; max-width: none; margin: 1.25rem calc(100% / 7 - 6px) 0 calc(200% / 7 + 5px); padding: 0.5rem 1rem; border: 1px solid var(--text-subtle); border-top: 0; font-size: var(--fs-small); line-height: 1.45; text-align: center; }
+.back::before { content: ""; position: absolute; top: -7px; left: -4.5px; border: 4px solid transparent; border-bottom: 7px solid var(--text-subtle); border-top: 0; }
+.flow figcaption { margin: 1.25rem 0 0; font-size: var(--fs-small); color: var(--text-muted); }
+
+@media (max-width: 900px) {
+  .flow ol { grid-template-columns: minmax(0, 1fr); }
+  .flow li { padding: 0 0 1.5rem 1.75rem; }
+  .flow li::before { top: 0.45rem; }
+  .flow li:not(:last-child)::after { top: calc(0.45rem + 17px); right: auto; bottom: calc(-0.45rem + 13px); left: 5px; width: 1px; height: auto; }
+  .flow li:not(:first-child) h4::before { top: calc(0.45rem - 12px); left: 1.5px; border: 4px solid transparent; border-top: 7px solid var(--text-subtle); border-bottom: 0; }
+  .flow .back { margin: 0; padding: 0 0 0 1.75rem; border: 0; text-align: left; }
+  .back::before { top: 0.45rem; left: 1.5px; }
+}
+
 .work { margin: 1.5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
 
 .work li {
@@ -795,7 +831,8 @@ html:has(> .home),
   .band { padding-bottom: 3rem; }
   .next-section h2, .next-head p { max-width: none; }
   .next-head { margin-bottom: 1.75rem; }
-  .next-section, .sketches { grid-template-columns: minmax(0, 1fr); }
+  .next-section, .film-section, .sketches { grid-template-columns: minmax(0, 1fr); }
+  .film { max-width: 17rem; }
 }
 
 /* Phones: smaller drawings, level with the first line */
