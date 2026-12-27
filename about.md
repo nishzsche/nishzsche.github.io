@@ -16,7 +16,7 @@ I'm Nishanth Rajamani. I've spent a decade building machine learning systems in 
 
 - **Most recently:** Lead Machine Learning Engineer at [OIP Insurtech](https://oipinsurtech.com), focused on BoundAI, an AI-driven insurance triage product.
 - **Before that:** credit-risk models and ML frameworks in fintech at scale, NLP-driven contact centre analytics, market research, and more.
-- **Education:** M.S. in Computer Science at Georgia Tech (OMSCS) · B.E. in Electrical and Electronics Engineering.
+- **Education:** M.S. in Computer Science at Georgia Tech (OMSCS), [in progress](/masters/) · B.E. in Electrical and Electronics Engineering.
 
 [LinkedIn](https://www.linkedin.com/in/nishanthrajamani) &middot; [GitHub](https://github.com/nishzsche) &middot; [X](https://x.com/nishzsche)
 {: .page-links}
