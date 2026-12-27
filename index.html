@@ -113,6 +113,34 @@ from ink to paper. Used by the CSS as url(#purple-ink); the files themselves kee
 </section>
 {% endif %}
 
+<section class="home-section film-section" id="film">
+  <figure class="film">
+    <video controls playsinline preload="none" width="720" height="1280" poster="{{ '/public/video/kural-972.jpg' | relative_url }}" src="{{ '/public/video/kural-972.mp4' | relative_url }}" aria-label="A one-minute anime film of Thirukkural 972, in Tamil with Tamil and English subtitles"></video>
+    <figcaption>One minute, in Tamil with English subtitles. Made with AI.</figcaption>
+  </figure>
+  <div>
+    <h2>Every picture passed its check. The film was still wrong.</h2>
+    <p>I turned a couplet from the Thirukkural, the Tamil classic, into a short anime film. AI models painted the pictures, moved them, and made the voices and music. I built the pipeline around them with Claude Code.</p>
+    <p>Each picture was checked on its own, and passed. Then I noticed people in a boat looking out for a lamp that was drawn behind them. Comparing the pictures with each other turned up 72 more faults. Now every film starts from one map of the place, and both sides of every cut are checked together.</p>
+    <p>It cost $36 in model calls, more than half of it on tests and retakes.</p>
+    <p class="film-kural"><span lang="ta">பிறப்பொக்கும் எல்லா உயிர்க்கும் சிறப்பொவ்வா<br>செய்தொழில் வேற்றுமை யான்.</span>All are born alike. What we do sets us apart. <em>Thirukkural 972</em></p>
+  </div>
+  <figure class="flow">
+    <h3>How a film gets made</h3>
+    <ol>
+      <li><h4>Story</h4><p>Claude agents write it, then try to break it.</p><p class="gate">I approve it</p></li>
+      <li class="added"><h4>Map</h4><p>One plan of the place: where home, the river and each light are.</p></li>
+      <li><h4>Pictures</h4><p>Nano Banana 3 paints every scene.</p><p class="gate">I approve each one</p></li>
+      <li><h4>Clips</h4><p>Wan 3.0 makes them move.</p><p class="gate">I approve each one</p></li>
+      <li><h4>Sound</h4><p>ElevenLabs speaks the lines. Lyria 4 writes the music.</p></li>
+      <li><h4>Cut</h4><p>Code joins it all, adds the text, and checks timing and sound.</p></li>
+      <li class="added"><h4>Compare</h4><p>Both sides of every cut, side by side.</p><p class="gate">I approve the film</p></li>
+    </ol>
+    <p class="back">A fault goes back to its own picture or clip</p>
+    <figcaption>I added Map and Compare, the two in purple, after the film went wrong.</figcaption>
+  </figure>
+</section>
+
 <section class="home-section" id="work">
   <h2>Work</h2>
   <ul class="work">
