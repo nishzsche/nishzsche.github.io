@@ -101,21 +101,28 @@ from ink to paper. Used by the CSS as url(#purple-ink); the files themselves kee
   </div>
 </section>
 
-{% comment %} The Kural film as an AI system: the same question as the experiments, met while building. The steps
+{% comment %} The Kural film and the AI film crew behind it: the same question as the experiments, met while building. The steps
 follow docs/PIPELINE.md in the private kural repo {% endcomment %}
 <section class="system" id="film">
   <div class="band-inner">
     <div class="system-top">
       <div>
-        <p class="kicker">The same question, in a system I built</p>
+        <p class="kicker">The same question, with my AI film crew</p>
         <h2>The AI passed every picture. The film was still wrong.</h2>
         <p>I built an AI production pipeline with Claude Code. Claude agents and five other models turn one Tamil couplet into a finished one-minute film. The AI checked each picture and passed it. Then I noticed people in a boat looking out for a lamp that was drawn behind them. Comparing the pictures with each other found 72 more faults, so that check is now part of the pipeline.</p>
-        <ul class="points">
-          <li><h3>Agents with roles</h3><p>Some write the story. Others try to break it before any picture is paid for.</p></li>
-          <li><h3>My yes at every gate</h3><p>The story, each picture, each clip and the film wait for my approval.</p></li>
-          <li><h3>Checks and test cases</h3><p>Code checks text, timing and sound. 73 past faults are saved to test the next checker.</p></li>
-          <li><h3>A spending limit</h3><p>Every model call is logged, and the pipeline stops at the limit. This one cost $36, over half of it tests and retakes.</p></li>
-        </ul>
+        <div class="pair">
+          <figure>
+            <div class="circled">
+              <img src="{{ '/public/video/kural-972-passed.jpg' | relative_url }}" alt="A family in a boat at night, facing us. The boy points, but the lamp is a small light on the horizon behind them, circled in pen." width="880" height="1100" loading="lazy" decoding="async">
+              <svg viewBox="0 0 88 110" aria-hidden="true" focusable="false"><path d="M84.6 25.6C80.6 24.4 77.6 27.4 77.8 31C78 34.8 81 36.6 83.6 36C86.6 35.2 87.6 31.4 86.6 28.4C85.6 25.6 82.4 24.2 79.4 25.8"/></svg>
+            </div>
+            <figcaption><strong>The AI passed this.</strong> The lamp they have spotted is behind them.</figcaption>
+          </figure>
+          <figure>
+            <img src="{{ '/public/video/kural-972-repainted.jpg' | relative_url }}" alt="The same family seen from behind, the boy pointing ahead to a girl holding up a lamp on the river bank." width="880" height="1100" loading="lazy" decoding="async">
+            <figcaption><strong>Repainted.</strong> Now the whole boat faces the lamp.</figcaption>
+          </figure>
+        </div>
       </div>
       <figure class="film">
         <video controls playsinline preload="none" width="720" height="1280" poster="{{ '/public/video/kural-972.jpg' | relative_url }}" src="{{ '/public/video/kural-972.mp4' | relative_url }}" aria-label="A one-minute anime film of Thirukkural 972, in Tamil with Tamil and English subtitles"></video>
@@ -134,7 +141,7 @@ follow docs/PIPELINE.md in the private kural repo {% endcomment %}
         <li class="added"><h4>Compare</h4><p>Both sides of every cut, side by side.</p></li>
       </ol>
       <p class="back">A fault goes back to its own picture or clip</p>
-      <figcaption>I added Map and Compare, the two in purple, after the film went wrong.</figcaption>
+      <figcaption>I added Map and Compare, the two in purple, after the film went wrong. Nothing moves on without my yes. This film cost $36, over half of it tests and retakes.</figcaption>
     </figure>
   </div>
 </section>
